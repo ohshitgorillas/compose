@@ -33,10 +33,10 @@ One command builds the key-binding dict from ordered mapping files, reads keys a
 
 ## Must be true when done
 
-- Running `.venv/bin/python -m compose_build <owner file> [<lower file> ...]` from the repo root writes `build/DefaultKeyBinding.dict` (or the path given with `-o`), and `plutil -lint` passes on it.
+- Running `.venv/bin/python -m compose_build <owner file> [<lower file> ...]` from any working directory writes `build/DefaultKeyBinding.dict` inside the repo (or the path given with `-o`), and `plutil -lint` passes on it.
 - A file with `No: №`, `00: ‰`, `13: ⅓`, `on: a` and `yes: b` builds five separate sequences, each inserting its own character.
 - An owner file with `win` above a lower file with `wine` and `win` builds a dict whose `win` inserts the owner's value and that has no `wine`, and the report names `win` and `wine`, each with the lower file's name. Two lower files that conflict only with each other still build, the higher one's entry wins, and the drop is reported.
-- Building the baseline copy of `mappings.yaml` (commit 27ab56b) exits non-zero, creates nothing at the output path, and lists the duplicate `chi` and exactly the ten shadowed pairs bee→beer, chi→chili, mu→mushroom, oc→octo, or→orange, rain→rainbow, ss→ssh, sun→sunflower, up→upsilon, win→wine.
+- Building the baseline copy of `mappings.yaml` (commit 27ab56b) exits non-zero, leaves no file at the output path (a dict an earlier build left there is removed), and lists the duplicate `chi` and exactly the ten shadowed pairs bee→beer, chi→chili, mu→mushroom, oc→octo, or→orange, rain→rainbow, ss→ssh, sun→sunflower, up→upsilon, win→wine.
 - Values containing `}`, `": `, `"` and `\` come back exactly as written through `plutil -convert json`.
 - `pytest --cov=src --cov-branch --cov-report=json` passes and `node .github/cadence/coverage-report-check.mjs --format python --report coverage.json` reports at least 85% lines and 85% branches over `src/`.
 
@@ -61,16 +61,17 @@ One command builds the key-binding dict from ordered mapping files, reads keys a
 - **Action:** Make `python -m compose_build FILE [FILE ...] [-o PATH]` a working spine: read, build the tree, write. Conflict checks (Tasks 4-6), malformed-input reporting (Task 7) and escaping fidelity (Task 8) deepen this spine later.
   - **Reading (`reader.py`, D-01):** Read each file with `yaml.compose` and `yaml.BaseLoader`, never `yaml.load`, `safe_load` or any constructor. Even `BaseLoader`'s `load` collapses the repeated `chi`, and the YAML 1.1 resolver merges `No` with `00`. Walk the root `MappingNode`'s `(key_node, value_node)` pairs in document order and keep every pair, repeats included. For each pair, record the key's `.value` and the value's `.value` exactly as composed, the file path as given on the command line, and the 1-based line from the key node's `start_mark`.
   - **Tree building (`emit.py`, D-06):** Build gen-compose's correct output shape under a `"§"` root, with one character per nesting level and `("insertText:", "<value>")` leaves. Emit sequences in first-appearance order, files in command-line order and entries in file order. Write raw UTF-8 for non-ASCII, and write `^` and `~` as plain quoted keys. The builder takes a list of sequences that is already free of duplicates and prefixes. On input that breaks this, it raises an error naming the colliding sequence. It never overwrites or merges a node, because silent resolution is exactly gen-compose's defect (D-04), and resolution belongs to the conflict checks.
-  - **Writing (`__main__.py`, D-07):** The ordered file list is positional, the owner's file first (D-02). `-o` takes an output path. Without `-o`, the build writes `build/DefaultKeyBinding.dict` relative to the working directory, which is the repo root when the owner runs it, and it creates `build/` if it is missing. Write through a temporary file in the destination directory followed by `os.replace`, so the output path holds either a complete dict or nothing. On success, exit 0. Usage errors keep argparse's exit status 2. Do not import or call anything from `gencompose` (D-04).
+  - **Writing (`__main__.py`, D-07):** The ordered file list is positional, the owner's file first (D-02). `-o` takes an output path. Without `-o`, the build writes `build/DefaultKeyBinding.dict` under the repo root, never under the working directory (D-07). Resolve the root from the package's own location, `Path(__file__).resolve().parents[2]` for the editable `src/` install, and hold it in one module-level name the tests can patch. Create `build/` if it is missing. A `-o` path that resolves inside `~/Library/KeyBindings/` is a usage error, exit 2, before any file is read: D-07 keeps this phase out of that folder, and Task 4's refusal removes whatever sits at the output path. Write through a temporary file in the destination directory followed by `os.replace`, so the output path holds either a complete dict or nothing. On success, exit 0. Usage errors keep argparse's exit status 2. Do not import or call anything from `gencompose` (D-04).
   - **Tests:** Drive the command in-process (through `runpy.run_module("compose_build", run_name="__main__")` with `sys.argv` patched, or a function the package exposes), never through a subprocess, so pytest-cov measures it. `tests/conftest.py` holds the shared helpers: a YAML file writer into `tmp_path`, the in-process command runner, and a `plutil -convert json -o -` reader that returns the parsed dict.
 - **Verify:** `.venv/bin/pytest tests/test_build.py` passes and covers the following.
   - AC1: a file with `No: №`, `00: ‰`, `13: ⅓`, `on: a` and `yes: b` builds with exit 0. The dict parsed by `plutil -convert json` has `§`→`N`→`o` = `["insertText:", "№"]`, `§`→`0`→`0` = ‰, `§`→`1`→`3` = ⅓, `§`→`o`→`n` = `a` and `§`→`y`→`e`→`s` = `b`, which is five distinct leaves.
-  - Without `-o`, run from a `tmp_path` working directory, the dict appears at `tmp_path/build/DefaultKeyBinding.dict` and `plutil -lint` reports it OK.
+  - Without `-o`, with the repo-root name patched to one `tmp_path` subfolder and the working directory set to another, the dict appears at `<patched root>/build/DefaultKeyBinding.dict`, `plutil -lint` reports it OK, and nothing appears under the working directory.
+  - `-o ~/Library/KeyBindings/DefaultKeyBinding.dict` (with `HOME` patched to `tmp_path`) exits 2 and touches nothing there.
   - With `-o`, the dict appears at the given path.
   - Two files with disjoint sequences both appear in one dict.
   - The builder raises when given `ab` and `abc`.
 
-  Testing scope: these five checks establish the spine. Escaping, conflicts and malformed input belong to later tasks, and testing stops there.
+  Testing scope: these six checks establish the spine. Escaping, conflicts and malformed input belong to later tasks, and testing stops there.
 
 ### Task 3: Add the CI test job that enforces the coverage gate
 
@@ -91,13 +92,13 @@ One command builds the key-binding dict from ordered mapping files, reads keys a
 - **Action:** Implement D-05 and BLD-04, and BLD-02 within the owner's file. Before anything is written, find every problem among the first file's entries.
   - **Duplicates:** every sequence that occurs more than once is a duplicate, whether or not the values match, and each occurrence is reported with its line.
   - **Shadows:** every ordered pair where one sequence is a proper prefix of another is a shadow, reported as shorter→longer with both lines. Find all pairs, not only adjacent ones: `a` shadows both `ab` and `abc`.
-  - **On problems:** print every problem to standard error, with the file name and line on each line. Exit 1. Never create, truncate or replace anything at the output path, whether that is the default or `-o`. Check before the temporary file is opened, so a refusal leaves no partial or empty file and leaves any file already at that path untouched.
+  - **On problems:** print every problem to standard error, with the file name and line on each line. Exit 1. Check before the temporary file is opened, so a refusal never creates a partial or empty file. Then remove any file already at the output path, whether that is the default or `-o`, with `os.unlink` (a symlink is removed, never its target), so a dict from an earlier successful build cannot outlive a refused one (D-05, AC3: no file at the output path). A directory at the output path is reported and left alone.
   - **Fixture (D-10):** create `tests/fixtures/mappings-27ab56b.yaml` with `git show 27ab56b:mappings.yaml > tests/fixtures/mappings-27ab56b.yaml`, never by retyping, because the file holds private-use characters and trailing spaces that must survive byte for byte.
 - **Verify:** `git show 27ab56b:mappings.yaml | cmp - tests/fixtures/mappings-27ab56b.yaml` exits 0. `.venv/bin/pytest tests/test_owner_conflicts.py` passes and covers the following.
-  - AC3: building the fixture with `-o` pointing at a fresh `tmp_path` file exits 1, and that path does not exist afterwards. The reported duplicates are exactly `{chi}`, and the reported shadow pairs are exactly the set {bee→beer, chi→chili, mu→mushroom, oc→octo, or→orange, rain→rainbow, ss→ssh, sun→sunflower, up→upsilon, win→wine}, with no other pair.
+  - AC3: building the fixture with `-o` pointing at a `tmp_path` file exits 1, and that path does not exist afterwards, both when it was absent and when a dict from an earlier successful build was already there. The reported duplicates are exactly `{chi}`, and the reported shadow pairs are exactly the set {bee→beer, chi→chili, mu→mushroom, oc→octo, or→orange, rain→rainbow, ss→ssh, sun→sunflower, up→upsilon, win→wine}, with no other pair.
   - A duplicate with the same value in both places is still refused.
   - A non-adjacent prefix (`a`, `abc`, no `ab`) is reported.
-  - A refusal leaves an existing file at `-o` byte-identical.
+  - Without `-o` (repo-root name patched to `tmp_path`), a clean build followed by a refused build leaves no `build/DefaultKeyBinding.dict`.
   - A conflict-free owner file still builds with exit 0.
 
   Testing scope (strong area: conflict detection): these checks catch a missed non-adjacent shadow, a collapsed repeat and a partial write. The full suite and both coverage-gate commands still pass, and testing stops there.
@@ -172,14 +173,14 @@ One command builds the key-binding dict from ordered mapping files, reads keys a
 - Recalled prior art, cited from `.planning/phases/1/CONTEXT.md` (phase 1): D-01 shapes Task 2's reader and Task 7's typed-`~` boundary, D-02 the argument order in Tasks 2 and 5, D-03 Task 6, and D-04 the bans on gencompose imports and regex post-passes in Tasks 2 and 8.
 - Choices made under the owner's 26 Oct decision:
   - The one command is `python -m compose_build`, with no `[project.scripts]` entry.
-  - The default output path is relative to the working directory.
+  - The default output path resolves from the package's location to the repo's `build/`, not from the working directory.
   - Malformed input in any file refuses the build.
   - Within one lower file, the earlier line wins.
   - A dropped entry causes no further drops.
   - A typed `~` or `null` value is text.
 - No warning is planned for `@`, `$` or `#` in sequences (CONTEXT flagged assumption). No locked decision asks for one, and no current key uses them.
 - An empty key is not a D-08 case, so no task adds a separate check for it. In the owner's file, an empty sequence is a prefix of every other sequence, so Task 4 already reports it as a shadow.
-- Nothing stops `-o` from pointing into `~/Library/KeyBindings/`. D-07 locks no guard, so none is planned.
+- `-o` into `~/Library/KeyBindings/` is refused as a usage error (Task 2), so Task 4's removal of a stale output can never delete the live dict.
 - Task 4's exact sets were computed on 2026-12-06 by a node-level probe of `git show 27ab56b:mappings.yaml`: duplicates `{chi}`, exactly the ten listed prefix pairs, and no empty or non-string value. Task 7 therefore adds no problems to that fixture.
-- A refusal leaves any file already at the output path untouched, including a dict that an earlier successful build left in `build/`. Deleting it would mean deleting at a user-given path that could be a live file.
+- A refusal removes any file already at the output path, including a dict an earlier successful build left in `build/`, as AC3 requires. The live-file risk this carries is closed by Task 2's guard on `~/Library/KeyBindings/`. Revised after the plan review (`records/REVIEW-plan.md`, both findings).
 - The `test` workflow is committed, but `git.forge_provider` is unset, so it cannot run and `test-policy check` reports enforcement as unavailable. The gate is proven locally by the two accepted commands until a forge is configured.
