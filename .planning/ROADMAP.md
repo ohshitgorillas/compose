@@ -6,7 +6,7 @@ The build comes first, because every later change is checked by it: nothing can 
 
 ## Phases
 
-- [ ] **Phase 1: Conflict-checked build** - One command builds the dict from layered files and reports or refuses every conflict
+- [x] **Phase 1: Conflict-checked build** - One command builds the dict from layered files and reports or refuses every conflict
 - [ ] **Phase 2: Clean the owner's mappings** - Fix blank and dead sequences, trim emoji to lol, rofl and sob
 - [ ] **Phase 3: Safe install** - Install with a timestamped backup, and restore, one command each
 - [ ] **Phase 4: Greek by lead** - Greek as * then a letter, names kept for the hard ones

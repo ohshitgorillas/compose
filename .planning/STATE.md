@@ -1,6 +1,6 @@
 # State
 
 Phase: 1 of 6 (Conflict-checked build)
-Status: executed
-Next: /cad-verify 1
+Status: phase complete
+Next: /cadence:cad-context 2
 Updated: 2026-12-07

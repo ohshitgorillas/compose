@@ -68,10 +68,10 @@ Deferred. Tracked, not in the current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BLD-01 | Phase 1 | Pending |
-| BLD-02 | Phase 1 | Pending |
-| BLD-03 | Phase 1 | Pending |
-| BLD-04 | Phase 1 | Pending |
+| BLD-01 | Phase 1 | Complete |
+| BLD-02 | Phase 1 | Complete |
+| BLD-03 | Phase 1 | Complete |
+| BLD-04 | Phase 1 | Complete |
 
 ---
 *Last updated: 2026-12-06 after /cad-adopt*

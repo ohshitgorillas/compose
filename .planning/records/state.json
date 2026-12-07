@@ -3,8 +3,8 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 1,
-    "status": "executed",
-    "next": "/cad-verify 1",
+    "status": "phase complete",
+    "next": "/cadence:cad-context 2",
     "updated": "2026-12-07"
   },
   "phases": [
@@ -12,7 +12,7 @@
       "n": 1,
       "name": "Conflict-checked build",
       "description": "One command builds the dict from layered files and reports or refuses every conflict",
-      "status": "executed",
+      "status": "complete",
       "plans": [
         {
           "file": "PLAN.md",
@@ -60,22 +60,22 @@
     {
       "id": "BLD-01",
       "phase": 1,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "BLD-02",
       "phase": 1,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "BLD-03",
       "phase": 1,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "BLD-04",
       "phase": 1,
-      "status": "Pending"
+      "status": "Complete"
     }
   ]
 }
