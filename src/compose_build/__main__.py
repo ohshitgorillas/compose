@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .conflicts import owner_problems
+from .conflicts import owner_problems, resolve_layers
 from .emit import build_tree, render
 from .reader import read_file
 
@@ -60,13 +60,13 @@ def main(argv=None):
     args = _parse(argv)
     layers = [read_file(path) for path in args.files]
     problems = owner_problems(layers[0])
+    entries, notes = resolve_layers(layers)
+    for line in problems + notes:
+        print(line, file=sys.stderr)
     if problems:
-        for problem in problems:
-            print(problem, file=sys.stderr)
         print(f"build refused: {len(problems)} problem(s) in the owner's file", file=sys.stderr)
         _remove_output(args.output)
         return 1
-    entries = [e for layer in layers for e in layer]
     _write_atomic(args.output, render(build_tree(entries)))
     return 0
 

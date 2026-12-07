@@ -24,3 +24,28 @@ def owner_problems(entries):
                     f"{short.path}:{short.line}: {short.seq!r} shadows {long.seq!r} at line {long.line}"
                 )
     return problems
+
+
+def _conflict(a, b):
+    """Same sequence, or one a proper prefix of the other: both cannot be typable."""
+    return a.startswith(b) or b.startswith(a)
+
+
+def resolve_layers(layers):
+    """Drop every lower-file entry that conflicts with the owner's file (D-02, BLD-03).
+
+    Returns the entries to build, owner's first, and one report line per drop.
+    """
+    owner = layers[0]
+    kept, notes = list(owner), []
+    for layer in layers[1:]:
+        for e in layer:
+            hit = next((k for k in owner if _conflict(k.seq, e.seq)), None)
+            if hit is None:
+                kept.append(e)
+            else:
+                notes.append(
+                    f"{e.path}:{e.line}: dropped {e.seq!r}, conflicts with {hit.seq!r} "
+                    f"at {hit.path}:{hit.line}"
+                )
+    return kept, notes
