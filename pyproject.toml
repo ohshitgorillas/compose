@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compose-build"
+version = "0.1.0"
+description = "Builds the Compose key-binding dict from ordered mapping files"
+requires-python = ">=3.12"
+dependencies = ["PyYAML"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

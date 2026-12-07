@@ -1,0 +1,7 @@
+.venv/
+build/
+coverage.json
+.coverage
+.pytest_cache/
+__pycache__/
+*.egg-info/
