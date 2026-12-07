@@ -32,6 +32,34 @@ def test_malformed_shapes_are_reported(run, write_yaml, tmp_path, text, line, ex
     assert f"{path}:{line}: {expect}" in err
 
 
+def test_non_utf8_file_is_reported(run, write_yaml, tmp_path):
+    out = tmp_path / "out.dict"
+    assert run(write_yaml("ok.yaml", "tm: ™\n"), "-o", out)[0] == 0
+    path = tmp_path / "latin1.yaml"
+    path.write_bytes("a: 1\nb: caf\u00e9\n".encode("latin-1"))
+    code, _, err = run(path, "-o", out)
+    assert code == 1
+    assert f"{path}:2: not UTF-8 (byte 0xe9)" in err
+    assert "Traceback" not in err
+    assert not out.exists()
+
+
+def test_surrogate_escape_is_reported(run, write_yaml, tmp_path):
+    path, err = refused(run, write_yaml, tmp_path, 'ok: 1\njoy: "\\uD83D\\uDE02"\n')
+    assert f"{path}:2: 'joy' value holds a surrogate escape" in err
+
+
+def test_missing_file_is_reported(run, write_yaml, tmp_path):
+    out = tmp_path / "out.dict"
+    assert run(write_yaml("ok.yaml", "tm: ™\n"), "-o", out)[0] == 0
+    missing = tmp_path / "nope.yaml"
+    code, _, err = run(missing, "-o", out)
+    assert code == 1
+    assert f"{missing}: cannot read: No such file or directory" in err
+    assert "Traceback" not in err
+    assert not out.exists()
+
+
 def test_malformed_lower_file_refuses_the_build(run, write_yaml, tmp_path):
     path, err = refused(run, write_yaml, tmp_path, "ok: 1\nbad:\n", lower=True)
     assert f"{path}:2: 'bad' value is empty" in err

@@ -30,6 +30,8 @@ def _not_text(node):
         return f"is a {_kind(node)}, expected text"
     if node.tag != TEXT:
         return f"has tag {node.tag}, expected text"
+    if any("\ud800" <= ch <= "\udfff" for ch in node.value):
+        return "holds a surrogate escape, which is not a character"
     return None
 
 
@@ -37,8 +39,17 @@ def read_file(path):
     """Return (entries, problems): every pair of the file's root mapping, repeats included, in
     file order, and one message per malformed part."""
     try:
-        with open(path, encoding="utf-8") as f:
-            docs = list(yaml.compose_all(f, Loader=yaml.BaseLoader))
+        with open(path, "rb") as f:
+            data = f.read()
+    except OSError as exc:
+        return [], [f"{path}: cannot read: {exc.strerror or exc}"]
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        line = data[:exc.start].count(b"\n") + 1
+        return [], [f"{path}:{line}: not UTF-8 (byte 0x{data[exc.start]:02x})"]
+    try:
+        docs = list(yaml.compose_all(text, Loader=yaml.BaseLoader))
     except yaml.YAMLError as exc:
         mark = getattr(exc, "problem_mark", None)
         line = mark.line + 1 if mark else 1
