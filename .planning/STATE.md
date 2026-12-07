@@ -1,6 +1,7 @@
 # State
 
 Phase: 1 of 6 (Conflict-checked build)
-Status: context gathered
-Next: /cad-plan 1
+Plan: 1 of 1 (Conflict-checked build)
+Status: planned
+Next: /cad-execute 1
 Updated: 2026-12-07

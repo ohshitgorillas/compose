@@ -3,17 +3,27 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 1,
-    "status": "context gathered",
-    "next": "/cad-plan 1",
-    "updated": "2026-12-07"
+    "status": "planned",
+    "next": "/cad-execute 1",
+    "updated": "2026-12-07",
+    "plan": {
+      "k": 1,
+      "j": 1,
+      "name": "Conflict-checked build"
+    }
   },
   "phases": [
     {
       "n": 1,
       "name": "Conflict-checked build",
       "description": "One command builds the dict from layered files and reports or refuses every conflict",
-      "status": "unplanned",
-      "plans": []
+      "status": "planned",
+      "plans": [
+        {
+          "file": "PLAN.md",
+          "finished": false
+        }
+      ]
     },
     {
       "n": 2,
@@ -51,5 +61,26 @@
       "plans": []
     }
   ],
-  "requirements": []
+  "requirements": [
+    {
+      "id": "BLD-01",
+      "phase": 1,
+      "status": "Pending"
+    },
+    {
+      "id": "BLD-02",
+      "phase": 1,
+      "status": "Pending"
+    },
+    {
+      "id": "BLD-03",
+      "phase": 1,
+      "status": "Pending"
+    },
+    {
+      "id": "BLD-04",
+      "phase": 1,
+      "status": "Pending"
+    }
+  ]
 }
