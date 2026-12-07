@@ -45,6 +45,18 @@ def test_live_keybindings_folder_is_a_usage_error(write_yaml, run, tmp_path, mon
     assert not live.exists()
 
 
+def test_live_folder_guard_ignores_case(write_yaml, run, tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    live = tmp_path / "Library" / "KeyBindings"
+    live.mkdir(parents=True)
+    (live / "DefaultKeyBinding.dict").write_text("{}", encoding="utf-8")
+    bad = write_yaml("bad.yaml", "a: 1\nab: 2\n")
+    code, _, err = run(bad, "-o", tmp_path / "library" / "keybindings" / "DefaultKeyBinding.dict")
+    assert code == 2
+    assert "KeyBindings" in err
+    assert (live / "DefaultKeyBinding.dict").read_text(encoding="utf-8") == "{}"
+
+
 def test_output_path_option(write_yaml, run, tmp_path):
     src = write_yaml("m.yaml", "tm: ™\n")
     out = tmp_path / "nested" / "x.dict"

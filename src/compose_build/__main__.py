@@ -17,6 +17,13 @@ from .reader import read_file
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+def _inside(path, folder):
+    """Whether `path` is `folder` or under it, compared case-insensitively: the default APFS volume
+    is case-insensitive, so `~/library/keybindings` names the live folder too."""
+    parts, prefix = [p.casefold() for p in path.parts], [p.casefold() for p in folder.parts]
+    return parts[:len(prefix)] == prefix
+
+
 def _parse(argv):
     parser = argparse.ArgumentParser(prog="python -m compose_build")
     parser.add_argument("files", nargs="+", help="mapping files, the owner's first")
@@ -27,7 +34,7 @@ def _parse(argv):
     else:
         args.output = Path(args.output).expanduser()
         live = (Path.home() / "Library" / "KeyBindings").resolve()
-        if args.output.resolve().is_relative_to(live):
+        if _inside(args.output.resolve(), live):
             parser.error(f"refusing to write inside {live}; this build never touches the live dict")
     return args
 
