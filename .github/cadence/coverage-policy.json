@@ -1,0 +1,25 @@
+{
+  "scope": "focused",
+  "coverage": {
+    "lines": 85,
+    "branches": 85,
+    "statements": 0,
+    "include": [
+      "src/**"
+    ],
+    "exclude": [
+      "tests/**",
+      "compose/**"
+    ],
+    "commands": [
+      "pytest --cov=src --cov-branch --cov-report=json",
+      "node .github/cadence/coverage-report-check.mjs --format python --report coverage.json"
+    ]
+  },
+  "strong_areas": [
+    "src/** conflict detection: a missed exact or prefix shadow silently makes a mapping untypable"
+  ],
+  "required_jobs": [
+    "test"
+  ]
+}

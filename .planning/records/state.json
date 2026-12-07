@@ -1,0 +1,55 @@
+{
+  "layout": 1,
+  "cycleOpen": true,
+  "cursor": {
+    "phase": 1,
+    "status": "ready to plan",
+    "next": "/cad-context 1",
+    "updated": "2026-12-07"
+  },
+  "phases": [
+    {
+      "n": 1,
+      "name": "Conflict-checked build",
+      "description": "One command builds the dict from layered files and reports or refuses every conflict",
+      "status": "unplanned",
+      "plans": []
+    },
+    {
+      "n": 2,
+      "name": "Clean the owner's mappings",
+      "description": "Fix blank and dead sequences, trim emoji to lol, rofl and sob",
+      "status": "unplanned",
+      "plans": []
+    },
+    {
+      "n": 3,
+      "name": "Safe install",
+      "description": "Install with a timestamped backup, and restore, one command each",
+      "status": "unplanned",
+      "plans": []
+    },
+    {
+      "n": 4,
+      "name": "Greek by lead",
+      "description": "Greek as * then a letter, names kept for the hard ones",
+      "status": "unplanned",
+      "plans": []
+    },
+    {
+      "n": 5,
+      "name": "European accents",
+      "description": "Spanish, German and French letters as a mark lead then the letter",
+      "status": "unplanned",
+      "plans": []
+    },
+    {
+      "n": 6,
+      "name": "Pinyin tones",
+      "description": "Pinyin tone letters with v as the caron lead and v for ü",
+      "status": "unplanned",
+      "plans": []
+    }
+  ],
+  "requirements": []
+}
