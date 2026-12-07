@@ -1,0 +1,232 @@
+# emoji
+#joy: :joy:
+#sob: :sob:
+
+# keyboard
+up: ↑
+dn: ↓
+->: →
+<-: ←
+shift: ⇧
+caps: ⇪
+cmd: ⌘
+opt: ⌥
+esc: ⎋
+bksp: ⌫
+delete: ⌦
+pgup: ⇞
+pgdn: ⇟
+home: ⇤
+end: ⇥
+ctrl: ⌃
+
+# punctuation
+-n: –     # EN DASH
+-m: —     # EM DASH
+"<<": «   # DOUBLE <
+">>": »   # DOUBLE >
+"?!": ‽     # INTERROBANG
+"!?": ‽     # INTERROBANG
+..: …     # ELIPSIS
+
+# fractions
+"13": "⅓"  # VULGAR FRACTION ONE THIRD
+"23": "⅔"  # VULGAR FRACTION TWO THIRDS
+"15": "⅕"  # VULGAR FRACTION ONE FIFTH
+"25": "⅖"  # VULGAR FRACTION TWO FIFTHS
+"35": "⅗"  # VULGAR FRACTION THREE FIFTHS
+"45": "⅘"  # VULGAR FRACTION FOUR FIFTHS
+"16": "⅙"  # VULGAR FRACTION ONE SIXTH
+"56": "⅚"  # VULGAR FRACTION FIVE SIXTHS
+"18": "⅛"  # VULGAR FRACTION ONE EIGHTH
+"38": "⅜"  # VULGAR FRACTION THREE EIGHTHS
+"58": "⅝"  # VULGAR FRACTION FIVE EIGHTHS
+"78": "⅞"  # VULGAR FRACTION SEVEN EIGHTHS
+"17": "⅐"  # VULGAR FRACTION ONE SEVENTH
+"19": "⅑"  # VULGAR FRACTION ONE NINTH
+"1x": "⅒"  # VULGAR FRACTION ONE TENTH
+"03": "↉"  # VULGAR FRACTION ZERO THIRDS
+
+# money
+c|: ¢
+L-: £
+E=: €
+Y=: ¥
+
+# math
+^1: ¹
+^2: ²
+"_<": ≤
+"<_": ≤
+">_": ≥
+"_>": ≥
+oo: °
+inf: ∞
+div: ÷
+times:   # multiply symbol
+sqrt: √
+00: ‰ 
++-: ±
+-+: ±
+~=:    # approx equals
+=~:    # approx equals
+/=:    # not equal to
+=/:    # not equal to
+
+
+# greek
+alpha: α
+beta: β
+gamma: γ
+Gamma: Γ
+delta: δ
+epsilon: ε
+theta: θ
+mu: μ
+lambda: λ
+Lambda: Λ
+pi: π
+Pi: Π
+rho: ρ
+tau: τ
+psi: ψ
+chi: χ
+phi: φ
+sigma: σ
+Sigma: ∑
+Delta: Δ
+kappa: κ
+Xi: Ξ
+xi: ξ
+zeta: ζ
+upsilon: υ
+nu: ν
+omega: ω
+Omega: Ω
+Phi: Φ
+Psi: Ψ
+Theta: Θ
+eta: η
+iota: ι
+chi: χ
+
+# old english
+AE: Æ
+ae: æ
+OE: Œ
+oe: œ
+Wynn: Ƿ
+wynn: ƿ
+
+# misc
+ss: ß
+SS: 
+No: №
+oc: ©
+or: ®
+tm: ™
+
+# letters with diacritics
+~N: Ñ
+N~: Ñ
+~n: ñ
+n~: ñ
+
+# emoji
+# faces
+": ": 😶
+":(": 🙁
+":)": 🙂
+";)": 😏
+":P": 😋
+":|": 😐
+":I": 😬
+":r": 🙄
+":z": 🤐
+":oo": 🥺
+"xxo": 😵
+":f": 🤬
+":<": 😤
+ssh: 🤫
+lol: 😂
+rofl: 🤣
+0-0: 😎
+sob: 😭
+# symbols
+world: 🌏
+globe: 🌐
+compass: 🧭
+poo: 💩
+<3: ❤
+beach: 🏖
+mountain: ⛰
+splash: 💦
+/-/: ⚡
+fire: 🔥
+sun: ☀
+rain: 🌧
+moon: 🌕
+rainbow: 🌈
+medal: 🏅
+bball: 🏀
+game: 🎮
+"bell ": 🔔
+bell/: 🔕
+# body
+ok: 👌
+pointup: 👆
+pointdn: 👇
+"+ ": 👍
+"- ": 👎
+wai: 🙏
+shake: 🤝
+horns: 🤟
+callme: 🤙
+win: ✌
+wave: 👋
+brain: 🧠
+eyes: 👀
+# people
+# animals
+rat: 🐀
+snek: 🐍
+sauro: 🦕
+trex: 🦖
+octo: 🐙
+whale: 🐳
+bug: 🐛
+bee: 🐝
+spider: 🕷
+shrimp: 🦐
+lobster: 🦞
+crab: 🦀
+squid: 🦑
+# plants 
+rose: 🌹
+sunflower: 🌻
+bouquet: 💐
+tree: 🌳
+gtree: 🌲
+cactus: 🌵
+peach: 🍑
+orange: 🍊
+apple: 🍎
+banana: 🍌
+eggplant: 🍆
+mushroom: 🍄
+chili: 🌶
+"egg ": 🥚
+# food
+cake: 🎂
+beer: 🍺
+wine: 🍷
+cheers: 🍻
+whiskey: 🥃
+mate: 🧉
+clink: 🥂
+ice: 🧊
+# transport
+bike: 🚲
+car: 🚗
+traffic: 🚥
+ufo: 🛸 

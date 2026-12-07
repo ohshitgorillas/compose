@@ -9,6 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from .conflicts import owner_problems
 from .emit import build_tree, render
 from .reader import read_file
 
@@ -44,9 +45,28 @@ def _write_atomic(path, text):
         raise
 
 
+def _remove_output(path):
+    """A refused build leaves nothing at the output path, not even an earlier build's dict (D-05)."""
+    if path.is_dir() and not path.is_symlink():
+        print(f"{path}: output path is a directory; left in place", file=sys.stderr)
+        return
+    try:
+        path.unlink()  # a symlink itself, never its target
+    except FileNotFoundError:
+        pass
+
+
 def main(argv=None):
     args = _parse(argv)
-    entries = [e for path in args.files for e in read_file(path)]
+    layers = [read_file(path) for path in args.files]
+    problems = owner_problems(layers[0])
+    if problems:
+        for problem in problems:
+            print(problem, file=sys.stderr)
+        print(f"build refused: {len(problems)} problem(s) in the owner's file", file=sys.stderr)
+        _remove_output(args.output)
+        return 1
+    entries = [e for layer in layers for e in layer]
     _write_atomic(args.output, render(build_tree(entries)))
     return 0
 
