@@ -9,11 +9,12 @@ from collections import defaultdict
 def owner_problems(entries):
     """Every duplicate and every prefix shadow among the owner's entries, one message each (D-05)."""
     problems = []
-    lines = defaultdict(list)
-    for e in entries:
-        lines[e.seq].append(e.line)
-    for e in entries:
-        others = [n for n in lines[e.seq] if n != e.line]
+    # Keyed by position, not line: two keys on one line (`{a: x, a: y}`) are still a duplicate.
+    seen = defaultdict(list)
+    for i, e in enumerate(entries):
+        seen[e.seq].append((i, e.line))
+    for i, e in enumerate(entries):
+        others = [n for j, n in seen[e.seq] if j != i]
         if others:
             also = ", ".join(str(n) for n in others)
             problems.append(f"{e.path}:{e.line}: duplicate {e.seq!r}, also at line {also}")

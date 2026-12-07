@@ -48,6 +48,17 @@ def test_same_value_duplicate_is_refused(run, write_yaml, tmp_path):
     assert duplicates(err) == {"tm"}
 
 
+def test_same_line_duplicate_is_refused(run, write_yaml, tmp_path):
+    out = tmp_path / "out.dict"
+    assert run(write_yaml("ok.yaml", "tm: ™\n"), "-o", out)[0] == 0
+    src = write_yaml("m.yaml", "{tm: x, tm: y}\n")
+    code, _, err = run(src, "-o", out)
+    assert code == 1
+    assert duplicates(err) == {"tm"}
+    assert f"{src}:1: duplicate 'tm', also at line 1" in err
+    assert not out.exists()
+
+
 def test_non_adjacent_prefix_is_reported(run, write_yaml, tmp_path):
     src = write_yaml("m.yaml", "a: 1\nx: 2\nabc: 3\n")
     code, _, err = run(src, "-o", tmp_path / "out.dict")
