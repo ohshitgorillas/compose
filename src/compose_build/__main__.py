@@ -58,13 +58,15 @@ def _remove_output(path):
 
 def main(argv=None):
     args = _parse(argv)
-    layers = [read_file(path) for path in args.files]
-    problems = owner_problems(layers[0])
+    read = [read_file(path) for path in args.files]
+    layers = [entries for entries, _ in read]
+    # Malformed input in any file refuses the build, like a conflict in the owner's file.
+    problems = [p for _, file_problems in read for p in file_problems] + owner_problems(layers[0])
     entries, notes = resolve_layers(layers)
     for line in problems + notes:
         print(line, file=sys.stderr)
     if problems:
-        print(f"build refused: {len(problems)} problem(s) in the owner's file", file=sys.stderr)
+        print(f"build refused: {len(problems)} problem(s)", file=sys.stderr)
         _remove_output(args.output)
         return 1
     _write_atomic(args.output, render(build_tree(entries)))
