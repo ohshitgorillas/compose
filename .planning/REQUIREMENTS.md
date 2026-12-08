@@ -72,6 +72,10 @@ Deferred. Tracked, not in the current roadmap.
 | BLD-02 | Phase 1 | Complete |
 | BLD-03 | Phase 1 | Complete |
 | BLD-04 | Phase 1 | Complete |
+| MAP-01 | Phase 2 | Pending |
+| MAP-02 | Phase 2 | Pending |
+| MAP-03 | Phase 2 | Pending |
+| MAP-04 | Phase 2 | Pending |
 
 ---
 *Last updated: 2026-12-06 after /cad-adopt*
