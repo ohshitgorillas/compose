@@ -3,8 +3,8 @@
 The live folder is found from Path.home() inside each function, never held at import (D-07): a
 path captured at import would name the owner's real folder in a test that sets HOME afterwards.
 """
+import itertools
 import os
-import re
 import tempfile
 from pathlib import Path
 
@@ -20,16 +20,13 @@ def live_path():
     return live_folder() / LIVE_NAME
 
 
-def backup_name(stamp):
-    return f"DefaultKeyBinding-{stamp}.dict"
-
-
 def back_up(data, stamp):
     """Save `data` as backups/DefaultKeyBinding-<stamp>.dict and return its path (D-02).
 
     The bytes go to a temporary file first, whose name restore never matches, and are linked to
-    the final name only when complete: os.link fails if the name exists, so a backup is never
-    overwritten and never seen half-written.
+    the final name only when complete. os.link fails if the name exists, so a backup is never
+    overwritten, even by an install running at the same moment, and never seen half-written.
+    A name already taken in the same second moves on to -2, then -3, and so on.
     """
     folder = live_folder() / "backups"
     folder.mkdir(parents=True, exist_ok=True)
@@ -37,9 +34,13 @@ def back_up(data, stamp):
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)
-        final = folder / backup_name(stamp)
-        os.link(tmp, final)
-        return final
+        for n in itertools.count(1):
+            final = folder / f"DefaultKeyBinding-{stamp}{'' if n == 1 else f'-{n}'}.dict"
+            try:
+                os.link(tmp, final)
+                return final
+            except FileExistsError:
+                continue
     finally:
         os.unlink(tmp)
 

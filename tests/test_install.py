@@ -2,6 +2,7 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -100,3 +101,22 @@ def test_install_without_live_dict_makes_no_backup(live, run_install):
     assert (live / "DefaultKeyBinding.dict").read_bytes() == built
     assert not (live / "backups").exists()
     assert "no live dict" in out
+
+
+def test_same_second_installs_keep_both_backups(live, write_yaml, run_install, monkeypatch):
+    monkeypatch.setattr(install, "now", lambda: datetime(2026, 12, 8, 9, 30, 5))
+    live.mkdir(parents=True)
+    (live / "DefaultKeyBinding.dict").write_bytes(b"dict A\n")
+    assert run_install(write_yaml("b.yaml", "tm: ™\n"))[0] == 0
+    dict_b = (live / "DefaultKeyBinding.dict").read_bytes()
+    assert run_install(write_yaml("c.yaml", "co: ©\n"))[0] == 0
+    dict_c = (cli.REPO_ROOT / "build" / "DefaultKeyBinding.dict").read_bytes()
+    assert dict_b != dict_c
+    backups = live / "backups"
+    assert sorted(p.name for p in backups.iterdir()) == [
+        "DefaultKeyBinding-20261208-093005-2.dict",
+        "DefaultKeyBinding-20261208-093005.dict",
+    ]
+    assert (backups / "DefaultKeyBinding-20261208-093005.dict").read_bytes() == b"dict A\n"
+    assert (backups / "DefaultKeyBinding-20261208-093005-2.dict").read_bytes() == dict_b
+    assert (live / "DefaultKeyBinding.dict").read_bytes() == dict_c

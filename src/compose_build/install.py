@@ -33,12 +33,7 @@ def main(argv=None):
     current = live.live_path()
     if current.exists():
         stamp = now().strftime("%Y%m%d-%H%M%S")
-        try:
-            backup = live.back_up(current.read_bytes(), stamp)
-        except FileExistsError:
-            print(f"backup {live.backup_name(stamp)} already exists; live dict left as it is",
-                  file=sys.stderr)
-            return 1
+        backup = live.back_up(current.read_bytes(), stamp)
         live.replace_live(built)
         print(f"backed up the live dict to {backup}")
     else:
