@@ -3,8 +3,8 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 2,
-    "status": "executed",
-    "next": "/cad-verify 2",
+    "status": "phase complete",
+    "next": "/cadence:cad-context 3",
     "updated": "2026-12-08"
   },
   "phases": [
@@ -24,7 +24,7 @@
       "n": 2,
       "name": "Clean the owner's mappings",
       "description": "Fix blank and dead sequences, move the 13 clashing emoji to an attic file",
-      "status": "executed",
+      "status": "complete",
       "plans": [
         {
           "file": "PLAN.md",
@@ -85,22 +85,22 @@
     {
       "id": "MAP-01",
       "phase": 2,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "MAP-02",
       "phase": 2,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "MAP-03",
       "phase": 2,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "MAP-04",
       "phase": 2,
-      "status": "Pending"
+      "status": "Complete"
     }
   ]
 }
