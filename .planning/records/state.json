@@ -3,14 +3,9 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 4,
-    "status": "planned",
-    "next": "/cad-execute 4",
-    "updated": "2026-12-08",
-    "plan": {
-      "k": 1,
-      "j": 1,
-      "name": "Greek as star then a letter"
-    }
+    "status": "executed",
+    "next": "/cad-verify 4",
+    "updated": "2026-12-08"
   },
   "phases": [
     {
@@ -53,11 +48,11 @@
       "n": 4,
       "name": "Greek by lead",
       "description": "Greek as * then a letter, names kept for the hard ones",
-      "status": "planned",
+      "status": "executed",
       "plans": [
         {
           "file": "PLAN.md",
-          "finished": false
+          "finished": true
         }
       ]
     },
