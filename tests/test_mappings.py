@@ -61,3 +61,20 @@ def test_attic_holds_the_baseline_entries():
     expected = sorted((e.seq, e.value) for e in baseline if e.seq in ATTIC_KEYS)
     assert len(expected) == 13
     assert sorted((e.seq, e.value) for e in entries) == expected
+
+
+REPAIRED = {
+    "times": "×", "~=": "≈", "=~": "≈",
+    "/=": "≠", "=/": "≠", "SS": "ẞ",
+}
+
+
+def test_blank_values_have_real_characters(built):
+    seqs = sequences(built)
+    assert {k: seqs[k] for k in REPAIRED} == REPAIRED
+
+
+@pytest.mark.parametrize("path", [MAPPINGS, ATTIC], ids=lambda p: p.name)
+def test_files_hold_no_private_use_character(path):
+    text = path.read_text(encoding="utf-8")
+    assert [hex(ord(c)) for c in text if 0xE000 <= ord(c) <= 0xF8FF] == []

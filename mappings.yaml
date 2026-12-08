@@ -61,15 +61,15 @@ Y=: ¥
 oo: °
 inf: ∞
 div: ÷
-times:   # multiply symbol
+times: ×  # multiply symbol
 sqrt: √
 00: ‰ 
 +-: ±
 -+: ±
-~=:    # approx equals
-=~:    # approx equals
-/=:    # not equal to
-=/:    # not equal to
+~=: ≈   # approx equals
+=~: ≈   # approx equals
+/=: ≠   # not equal to
+=/: ≠   # not equal to
 
 
 # greek
@@ -116,7 +116,7 @@ wynn: ƿ
 
 # misc
 ss: ß
-SS: 
+SS: ẞ
 No: №
 oc: ©
 or: ®
