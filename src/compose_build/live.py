@@ -5,11 +5,14 @@ path captured at import would name the owner's real folder in a test that sets H
 """
 import itertools
 import os
+import re
 import tempfile
 from pathlib import Path
 
 LIVE_NAME = "DefaultKeyBinding.dict"
 RESTART = "Quit and reopen apps to see the change."
+# D-02's backup names: a local timestamp, then an optional -N suffix.
+BACKUP = re.compile(r"DefaultKeyBinding-(\d{8}-\d{6})(?:-(\d+))?\.dict")
 
 
 def live_folder():
@@ -43,6 +46,20 @@ def back_up(data, stamp):
                 continue
     finally:
         os.unlink(tmp)
+
+
+def newest_backup():
+    """The backup restore puts back (D-03): latest timestamp, then highest suffix as a number,
+    where no suffix ranks as 1. Any other entry in backups/ is ignored. None when there is none."""
+    folder = live_folder() / "backups"
+    if not folder.is_dir():
+        return None
+    ranked = [
+        (m[1], int(m[2] or 1), path)
+        for path in folder.iterdir()
+        if (m := BACKUP.fullmatch(path.name)) and path.is_file()
+    ]
+    return max(ranked)[2] if ranked else None
 
 
 def replace_live(data):
