@@ -80,6 +80,20 @@
     "decision_review": {
       "tier": "flagship",
       "effort": "high"
+    },
+    "triggers": {
+      "risk_surface": {
+        "surfaces": [
+          "auth",
+          "migrations",
+          "billing",
+          "concurrency",
+          "destructive",
+          "secrets",
+          "api_contract",
+          "untrusted_input"
+        ]
+      }
     }
   },
   "testing": {

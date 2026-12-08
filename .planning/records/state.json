@@ -3,14 +3,9 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 2,
-    "status": "planned",
-    "next": "/cad-execute 2",
-    "updated": "2026-12-08",
-    "plan": {
-      "k": 1,
-      "j": 1,
-      "name": "Clean the owner's mappings"
-    }
+    "status": "executed",
+    "next": "/cad-verify 2",
+    "updated": "2026-12-08"
   },
   "phases": [
     {
@@ -29,11 +24,11 @@
       "n": 2,
       "name": "Clean the owner's mappings",
       "description": "Fix blank and dead sequences, move the 13 clashing emoji to an attic file",
-      "status": "planned",
+      "status": "executed",
       "plans": [
         {
           "file": "PLAN.md",
-          "finished": false
+          "finished": true
         }
       ]
     },
