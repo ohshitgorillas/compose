@@ -1,0 +1,82 @@
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from compose_build import __main__ as cli
+from compose_build import install
+
+MAPPINGS = Path(__file__).parent.parent / "mappings.yaml"
+BACKUP_NAME = re.compile(r"DefaultKeyBinding-\d{8}-\d{6}\.dict")
+
+
+@pytest.fixture(autouse=True)
+def scratch(tmp_path, monkeypatch):
+    """Point HOME and the build's repo root at scratch folders, so no test reaches the real
+    ~/Library/KeyBindings or the repo's build/ by omission (D-07)."""
+    home, repo = tmp_path / "home", tmp_path / "repo"
+    home.mkdir()
+    repo.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setattr(cli, "REPO_ROOT", repo)
+    return home
+
+
+@pytest.fixture
+def live(scratch):
+    return scratch / "Library" / "KeyBindings"
+
+
+@pytest.fixture
+def run_install(capsys):
+    def run(*argv):
+        try:
+            code = install.main([str(a) for a in argv])
+        except SystemExit as exc:
+            code = exc.code
+        out, err = capsys.readouterr()
+        return code, out, err
+    return run
+
+
+def files_under(folder):
+    return sorted(p.relative_to(folder) for p in folder.rglob("*"))
+
+
+def test_install_backs_up_then_puts_build_live(live, run_install):
+    live.mkdir(parents=True)
+    (live / "DefaultKeyBinding.dict").write_bytes(b"earlier dict\n")
+    code, out, _ = run_install(MAPPINGS)
+    assert code == 0
+    built = (cli.REPO_ROOT / "build" / "DefaultKeyBinding.dict").read_bytes()
+    assert (live / "DefaultKeyBinding.dict").read_bytes() == built
+    backups = list((live / "backups").iterdir())
+    assert len(backups) == 1
+    assert BACKUP_NAME.fullmatch(backups[0].name)
+    assert backups[0].read_bytes() == b"earlier dict\n"
+    assert str(backups[0]) in out
+    assert "reopen" in out
+
+
+def test_install_entry_point_takes_no_output_option(scratch, tmp_path):
+    out = tmp_path / "elsewhere.dict"
+    env = {**os.environ, "HOME": str(scratch)}
+    proc = subprocess.run(
+        [sys.executable, "-m", "compose_build.install", str(MAPPINGS), "-o", str(out)],
+        env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode == 2
+    assert not out.exists()
+    assert files_under(scratch) == []
+
+
+def test_tokens_after_double_dash_never_reach_the_build(scratch, tmp_path, run_install):
+    out = tmp_path / "elsewhere.dict"
+    code, _, _ = run_install(MAPPINGS, "--", "-o", out)
+    assert code == 2
+    assert not out.exists()
+    assert not (cli.REPO_ROOT / "build" / "DefaultKeyBinding.dict").exists()
+    assert files_under(scratch) == []
