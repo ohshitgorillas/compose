@@ -26,6 +26,7 @@ def test_empty_value_names_file_and_line(run, write_yaml, tmp_path):
     ("d: [x]\n", 1, "'d' value is a sequence"),
     ("- x\n- y\n", 1, "root is a sequence, expected a mapping"),
     ("a: [\n", 2, "not valid YAML"),
+    ("ok: 1\n*a: α\n", 2, "not valid YAML"),
 ])
 def test_malformed_shapes_are_reported(run, write_yaml, tmp_path, text, line, expect):
     path, err = refused(run, write_yaml, tmp_path, text)
