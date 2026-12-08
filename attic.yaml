@@ -1,0 +1,14 @@
+# Not loaded by any build. These clash with another sequence; copy a line back into mappings.yaml to restore it.
+ssh: 🤫
+sun: ☀
+rain: 🌧
+rainbow: 🌈
+win: ✌
+octo: 🐙
+bee: 🐝
+sunflower: 🌻
+orange: 🍊
+mushroom: 🍄
+chili: 🌶
+beer: 🍺
+wine: 🍷

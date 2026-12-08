@@ -1,0 +1,63 @@
+"""Pin the owner's real mappings.yaml and its attic against the 27ab56b baseline."""
+from pathlib import Path
+
+import pytest
+
+from compose_build.reader import read_file
+from conftest import plutil_json, plutil_lint
+
+ROOT = Path(__file__).parent.parent
+MAPPINGS = ROOT / "mappings.yaml"
+ATTIC = ROOT / "attic.yaml"
+BASELINE = Path(__file__).parent / "fixtures" / "mappings-27ab56b.yaml"
+
+ATTIC_KEYS = {
+    "bee", "beer", "rain", "rainbow", "sun", "sunflower", "win", "wine",
+    "ssh", "octo", "orange", "mushroom", "chili",
+}
+
+
+@pytest.fixture
+def built(run, tmp_path):
+    out = tmp_path / "DefaultKeyBinding.dict"
+    code, _, err = run(MAPPINGS, "-o", out)
+    assert code == 0
+    assert err == ""
+    return out
+
+
+def flatten(tree, prefix=""):
+    """The dict tree as {sequence: inserted text}."""
+    flat = {}
+    for key, node in tree.items():
+        if isinstance(node, dict):
+            flat.update(flatten(node, prefix + key))
+        else:
+            assert node[0] == "insertText:"
+            flat[prefix + key] = node[1]
+    return flat
+
+
+def sequences(path):
+    return flatten(plutil_json(path)["§"])
+
+
+def test_owner_file_builds_clean(built):
+    assert plutil_lint(built).returncode == 0
+
+
+def test_clashing_emoji_are_gone_and_short_names_work(built):
+    seqs = sequences(built)
+    assert ATTIC_KEYS.isdisjoint(seqs)
+    assert {k: seqs[k] for k in ("ss", "oc", "or", "mu", "chi")} == {
+        "ss": "ß", "oc": "©", "or": "®", "mu": "μ", "chi": "χ",
+    }
+
+
+def test_attic_holds_the_baseline_entries():
+    entries, problems = read_file(ATTIC)
+    assert problems == []
+    baseline, _ = read_file(BASELINE)
+    expected = sorted((e.seq, e.value) for e in baseline if e.seq in ATTIC_KEYS)
+    assert len(expected) == 13
+    assert sorted((e.seq, e.value) for e in entries) == expected
