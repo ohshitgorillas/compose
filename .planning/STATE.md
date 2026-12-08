@@ -1,6 +1,7 @@
 # State
 
 Phase: 4 of 6 (Greek by lead)
-Status: context gathered
-Next: /cad-plan 4
+Plan: 1 of 1 (Greek as star then a letter)
+Status: planned
+Next: /cad-execute 4
 Updated: 2026-12-08
