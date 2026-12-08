@@ -1,6 +1,4 @@
 # emoji
-#joy: :joy:
-#sob: :sob:
 
 # keyboard
 up: ↑
@@ -99,7 +97,6 @@ kappa: κ
 Xi: Ξ
 xi: ξ
 zeta: ζ
-upsilon: υ
 nu: ν
 omega: ω
 Omega: Ω
@@ -108,7 +105,6 @@ Psi: Ψ
 Theta: Θ
 eta: η
 iota: ι
-chi: χ
 
 # old english
 AE: Æ
