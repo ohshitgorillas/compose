@@ -43,6 +43,7 @@ def main(argv=None):
         print(f"backed up the live dict to {backup}")
     else:
         live.replace_live(built)
+        print(f"no live dict at {current}; nothing to back up")
     print(live.RESTART)
     return 0
 

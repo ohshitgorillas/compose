@@ -91,3 +91,12 @@ def test_refused_build_leaves_live_dict_and_backups(live, write_yaml, run_instal
     code, _, _ = run_install(owner)
     assert code != 0
     assert {p: p.read_bytes() for p in live.rglob("*") if p.is_file()} == before
+
+
+def test_install_without_live_dict_makes_no_backup(live, run_install):
+    code, out, _ = run_install(MAPPINGS)
+    assert code == 0
+    built = (cli.REPO_ROOT / "build" / "DefaultKeyBinding.dict").read_bytes()
+    assert (live / "DefaultKeyBinding.dict").read_bytes() == built
+    assert not (live / "backups").exists()
+    assert "no live dict" in out
