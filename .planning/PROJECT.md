@@ -19,7 +19,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 ### Active (v1.0)
 
 - [ ] A build that reads keys exactly as typed, finds duplicates and shadowed names across layered files, lets the owner's names win, and refuses to build when the owner's own file conflicts
-- [ ] The owner's own mappings fixed and trimmed: no dead or blank sequences, emoji cut to the ones the owner uses
+- [ ] The owner's own mappings fixed and trimmed: no dead or blank sequences, and the 13 emoji that clash with another sequence moved out
 - [ ] A one-command install that backs up the live dict first, and a restore
 - [ ] Greek as `*` then a letter, keeping names only for the hard-to-remember letters
 - [ ] Accented letters for Spanish, German and French, generated from Unicode data
@@ -61,7 +61,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 | Accents use a mark lead then the letter (`'e` é, `` `e `` è, `"u` ü, `,c` ç, `^o` ô, `~n` ñ, `_a` ā) | None of the owner's names start with `'` `` ` `` `,` `"`, so accents cannot collide with words | - pending |
 | `v` is the caron lead, and `v` stands for ü in pinyin (`§va` ǎ, `§vv` ǚ) | A caron looks like a small v; pinyin typists already write ü as v (owner's decision, 2026-12-06) | - pending |
 | Greek is `*` then a letter (RFC 1345 letters); only `eta`, `theta`, `xi`, `psi`, `omega` and their capitals keep names; `Sigma` becomes `sum` (∑) | Spelled-out names caused most collisions (mu/mushroom, up/upsilon, chi/chili); names stay where the letter is hard to recall (owner's decision, 2026-12-06) | - pending |
-| Emoji cut to `lol`, `rofl`, `sob`; the rest kept in an unloaded attic file | The owner called most of them garbage; an attic keeps them restorable | - pending |
+| The 13 emoji that clash with another sequence move to an unloaded attic file; the other 76 stay | Owner's decision (2026-12-07), replacing the earlier cut to `lol`, `rofl` and `sob`; the attic keeps the moved ones restorable | - pending |
 
 ---
 *Last updated: 2026-12-06 after /cad-adopt*

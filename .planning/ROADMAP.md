@@ -7,7 +7,7 @@ The build comes first, because every later change is checked by it: nothing can 
 ## Phases
 
 - [x] **Phase 1: Conflict-checked build** - One command builds the dict from layered files and reports or refuses every conflict
-- [ ] **Phase 2: Clean the owner's mappings** - Fix blank and dead sequences, trim emoji to lol, rofl and sob
+- [ ] **Phase 2: Clean the owner's mappings** - Fix blank and dead sequences, move the 13 clashing emoji to an attic file
 - [ ] **Phase 3: Safe install** - Install with a timestamped backup, and restore, one command each
 - [ ] **Phase 4: Greek by lead** - Greek as * then a letter, names kept for the hard ones
 - [ ] **Phase 5: European accents** - Spanish, German and French letters as a mark lead then the letter
@@ -26,14 +26,14 @@ The build comes first, because every later change is checked by it: nothing can 
 4. The test suite passes with at least 85% line and 85% branch coverage over `src/`.
 
 ### Phase 2: Clean the owner's mappings
-**Goal:** The owner's own file builds cleanly, with no blank characters or dead sequences and only the emoji the owner uses.
+**Goal:** The owner's own file builds cleanly, with no blank characters or dead sequences, and keeps every emoji except the ones that clash with another sequence.
 **Depends on:** Phase 1
 **Requirements:** MAP-01, MAP-02, MAP-03, MAP-04
 **Success Criteria:**
 1. Building `mappings.yaml` succeeds with no problems reported.
 2. No value in any loaded file contains a code point in U+E000–U+F8FF, and the built dict maps `times` to ×, `~=` and `=~` to ≈, `/=` and `=/` to ≠, and `SS` to ẞ.
 3. The built dict maps `No` to №, `00` to ‰ and `03` to ↉.
-4. The built dict contains `lol`, `rofl` and `sob` and no other emoji; every removed emoji entry is in an attic file the build does not load.
+4. The built dict contains none of the 13 clashing emoji (`bee`, `beer`, `rain`, `rainbow`, `sun`, `sunflower`, `win`, `wine`, `ssh`, `octo`, `orange`, `mushroom`, `chili`), each of which is in an attic file the build does not load, and every other emoji in the owner's file is in the built dict with its original value.
 
 ### Phase 3: Safe install
 **Goal:** The owner can put a build live, and take it back, with one command each.

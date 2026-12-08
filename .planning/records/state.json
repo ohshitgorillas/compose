@@ -23,7 +23,7 @@
     {
       "n": 2,
       "name": "Clean the owner's mappings",
-      "description": "Fix blank and dead sequences, trim emoji to lol, rofl and sob",
+      "description": "Fix blank and dead sequences, move the 13 clashing emoji to an attic file",
       "status": "unplanned",
       "plans": []
     },
