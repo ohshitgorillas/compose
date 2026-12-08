@@ -67,18 +67,19 @@ evidence: Install printed 'backed up the live dict to <backup path>' then 'Quit 
 
 ### 8. Testing policy agrees with the workflow files
 expected: `test-policy check` passes
-status: fail
+status: skipped
 first_pass: fail
 source: model
 cause: test-policy check returned policy-disagrees: git.forge_provider is unset, so the workflow files were not compared (enforcement: unavailable). Fix: name the forge (config.mjs set git.forge_provider=github, or /cad-config --testing).
 fix: left open: the owner chose to leave git.forge_provider unset
+reason: The owner decided to leave git.forge_provider unset: this repo has no remote and no CI, so the workflow files are not compared. Same decision as the Phase 1 and Phase 2 policy items, which were skipped on it.
 
 ## Summary
 
 total: 8
 passed: 6
-failed: 1
+failed: 0
 pending: 0
-skipped: 1
+skipped: 2
 blocked: 0
 reworked: 2

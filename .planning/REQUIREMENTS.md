@@ -76,8 +76,8 @@ Deferred. Tracked, not in the current roadmap.
 | MAP-02 | Phase 2 | Complete |
 | MAP-03 | Phase 2 | Complete |
 | MAP-04 | Phase 2 | Complete |
-| INST-01 | Phase 3 | Pending |
-| INST-02 | Phase 3 | Pending |
+| INST-01 | Phase 3 | Complete |
+| INST-02 | Phase 3 | Complete |
 
 ---
 *Last updated: 2026-12-06 after /cad-adopt*

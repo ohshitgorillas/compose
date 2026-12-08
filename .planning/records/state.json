@@ -3,8 +3,8 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 3,
-    "status": "executed",
-    "next": "/cad-verify 3",
+    "status": "phase complete",
+    "next": "/cad-context 4",
     "updated": "2026-12-08"
   },
   "phases": [
@@ -36,7 +36,7 @@
       "n": 3,
       "name": "Safe install",
       "description": "Install with a timestamped backup, and restore, one command each",
-      "status": "executed",
+      "status": "complete",
       "plans": [
         {
           "file": "PLAN.md",
@@ -110,12 +110,12 @@
     {
       "id": "INST-01",
       "phase": 3,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "INST-02",
       "phase": 3,
-      "status": "Pending"
+      "status": "Complete"
     }
   ]
 }

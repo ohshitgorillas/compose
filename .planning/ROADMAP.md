@@ -8,7 +8,7 @@ The build comes first, because every later change is checked by it: nothing can 
 
 - [x] **Phase 1: Conflict-checked build** - One command builds the dict from layered files and reports or refuses every conflict
 - [x] **Phase 2: Clean the owner's mappings** - Fix blank and dead sequences, move the 13 clashing emoji to an attic file
-- [ ] **Phase 3: Safe install** - Install with a timestamped backup, and restore, one command each
+- [x] **Phase 3: Safe install** - Install with a timestamped backup, and restore, one command each
 - [ ] **Phase 4: Greek by lead** - Greek as * then a letter, names kept for the hard ones
 - [ ] **Phase 5: European accents** - Spanish, German and French letters as a mark lead then the letter
 - [ ] **Phase 6: Pinyin tones** - Pinyin tone letters with v as the caron lead and v for ü
