@@ -49,8 +49,8 @@ def test_owner_file_builds_clean(built):
 def test_clashing_emoji_are_gone_and_short_names_work(built):
     seqs = sequences(built)
     assert ATTIC_KEYS.isdisjoint(seqs)
-    assert {k: seqs[k] for k in ("ss", "oc", "or", "mu", "chi")} == {
-        "ss": "ß", "oc": "©", "or": "®", "mu": "μ", "chi": "χ",
+    assert {k: seqs[k] for k in ("ss", "oc", "or")} == {
+        "ss": "ß", "oc": "©", "or": "®",
     }
 
 
@@ -92,10 +92,40 @@ def expected_from_baseline():
     return expected
 
 
+# RFC 1345 lead letters, in Greek code-point order (phase 4 D-02).
+GREEK_LEADS = "abgdezyhiklmncoprstufxqw"
+RETIRED_GREEK_NAMES = {
+    "alpha", "beta", "gamma", "Gamma", "delta", "Delta", "epsilon", "zeta",
+    "iota", "kappa", "lambda", "Lambda", "mu", "nu", "pi", "Pi", "rho",
+    "sigma", "Sigma", "tau", "phi", "Phi", "chi",
+}
+
+
+def greek_by_lead():
+    """`*` plus each lead: U+03B1-U+03C9 less final sigma, U+0391-U+03A9 less U+03A2."""
+    lower = [chr(c) for c in range(0x3B1, 0x3CA) if c != 0x3C2]
+    upper = [chr(c) for c in range(0x391, 0x3AA) if c != 0x3A2]
+    entries = {"*" + k: v for k, v in zip(GREEK_LEADS, lower)}
+    entries.update({"*" + k.upper(): v for k, v in zip(GREEK_LEADS, upper)})
+    return entries
+
+
 def test_built_dict_is_the_baseline_less_what_left(built):
     expected = expected_from_baseline()
     assert len(expected) == 185
-    assert sequences(built) == expected
+    for gone in RETIRED_GREEK_NAMES:
+        del expected[gone]
+    greek = greek_by_lead()
+    assert len(greek) == 48 and greek.keys().isdisjoint(expected)
+    expected.update(greek)
+    expected["sum"] = "\u2211"
+    assert len(expected) == 211
+    seqs = sequences(built)
+    assert seqs == expected
+    assert {k: seqs[k] for k in ("*y", "*h", "*c", "*q", "*w", "*W", "*S", "sum")} == {
+        "*y": "\u03b7", "*h": "\u03b8", "*c": "\u03be", "*q": "\u03c8",
+        "*w": "\u03c9", "*W": "\u03a9", "*S": "\u03a3", "sum": "\u2211",
+    }
 
 
 def test_keys_stay_as_typed(built):
