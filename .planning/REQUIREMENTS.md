@@ -19,7 +19,7 @@ Committed scope. Each maps to exactly one roadmap phase.
 - [ ] **MAP-01**: User can type × ≈ ≠ ẞ with `times`, `~=`/`=~`, `/=`/`=/` and `SS`, with no blank characters anywhere in the mappings.
 - [ ] **MAP-02**: User can type № with `No`, ‰ with `00` and ↉ with `03`.
 - [ ] **MAP-03**: User's own file has no duplicate or shadowed sequence.
-- [ ] **MAP-04**: User keeps `lol`, `rofl` and `sob`; every other emoji moves to an attic file that the build does not load and the user can copy entries back from.
+- [ ] **MAP-04**: User keeps every emoji except the 13 that clash with another sequence, which move to an attic file the build does not load and the user can copy entries back from.
 
 ### Install
 
