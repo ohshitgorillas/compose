@@ -75,3 +75,27 @@ def test_newest_is_latest_stamp_then_highest_suffix(live, run_restore):
     newest = "DefaultKeyBinding-20261208-093005-10.dict"
     assert (live / "DefaultKeyBinding.dict").read_bytes() == newest.encode()
     assert str(backups / newest) in out
+
+
+def test_no_backup_refuses_and_leaves_live_dict(live, run_restore):
+    live.mkdir(parents=True)
+    (live / "DefaultKeyBinding.dict").write_bytes(b"live dict\n")
+    code, out, err = run_restore()
+    assert code != 0
+    assert out == ""
+    assert len(err.splitlines()) == 1 and "no backup" in err
+    assert (live / "DefaultKeyBinding.dict").read_bytes() == b"live dict\n"
+    assert not (live / "backups").exists()
+
+
+def test_restore_entry_point_with_empty_home(tmp_path):
+    home = tmp_path / "empty-home"
+    home.mkdir()
+    env = {**os.environ, "HOME": str(home)}
+    proc = subprocess.run(
+        [sys.executable, "-m", "compose_build.restore"], env=env, capture_output=True, text=True,
+    )
+    assert proc.returncode != 0
+    backups = home / "Library" / "KeyBindings" / "backups"
+    assert proc.stderr == f"no backup to restore in {backups}\n"
+    assert list(home.iterdir()) == []

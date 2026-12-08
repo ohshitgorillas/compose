@@ -12,6 +12,9 @@ from . import live
 def main(argv=None):
     argparse.ArgumentParser(prog="python -m compose_build.restore").parse_args(argv)
     backup = live.newest_backup()
+    if backup is None:
+        print(f"no backup to restore in {live.live_folder() / 'backups'}", file=sys.stderr)
+        return 1
     live.replace_live(backup.read_bytes())
     print(f"restored {backup}")
     print(live.RESTART)
