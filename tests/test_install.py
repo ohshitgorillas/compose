@@ -120,3 +120,23 @@ def test_same_second_installs_keep_both_backups(live, write_yaml, run_install, m
     assert (backups / "DefaultKeyBinding-20261208-093005.dict").read_bytes() == b"dict A\n"
     assert (backups / "DefaultKeyBinding-20261208-093005-2.dict").read_bytes() == dict_b
     assert (live / "DefaultKeyBinding.dict").read_bytes() == dict_c
+
+
+def test_failed_replace_leaves_old_live_dict_whole(live, run_install, monkeypatch):
+    live.mkdir(parents=True)
+    target = live / "DefaultKeyBinding.dict"
+    target.write_bytes(b"old live dict\n")
+    real_replace = os.replace
+
+    def failing_replace(src, dst):
+        if Path(dst) == target:
+            raise OSError("replace failed")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(os, "replace", failing_replace)
+    with pytest.raises(OSError, match="replace failed"):
+        run_install(MAPPINGS)
+    assert target.read_bytes() == b"old live dict\n"
+    assert sorted(p.name for p in live.iterdir()) == ["DefaultKeyBinding.dict", "backups"]
+    (backup,) = (live / "backups").iterdir()
+    assert backup.read_bytes() == b"old live dict\n"
