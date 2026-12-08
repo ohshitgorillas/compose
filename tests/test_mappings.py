@@ -78,3 +78,26 @@ def test_blank_values_have_real_characters(built):
 def test_files_hold_no_private_use_character(path):
     text = path.read_text(encoding="utf-8")
     assert [hex(ord(c)) for c in text if 0xE000 <= ord(c) <= 0xF8FF] == []
+
+
+def expected_from_baseline():
+    """The baseline's sequences, less upsilon and the attic, with the six repaired values.
+    read_file refuses the six private-use values, so they are added here, not read."""
+    baseline, _ = read_file(BASELINE)
+    expected = {e.seq: e.value for e in baseline}  # the two baseline `chi` both insert χ
+    for gone in ATTIC_KEYS | {"upsilon"}:
+        del expected[gone]
+    assert REPAIRED.keys().isdisjoint(expected)
+    expected.update(REPAIRED)
+    return expected
+
+
+def test_built_dict_is_the_baseline_less_what_left(built):
+    expected = expected_from_baseline()
+    assert len(expected) == 185
+    assert sequences(built) == expected
+
+
+def test_keys_stay_as_typed(built):
+    seqs = sequences(built)
+    assert (seqs["No"], seqs["00"], seqs["03"]) == ("№", "‰", "↉")
