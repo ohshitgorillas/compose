@@ -3,14 +3,9 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 3,
-    "status": "planned",
-    "next": "/cad-execute 3",
-    "updated": "2026-12-08",
-    "plan": {
-      "k": 1,
-      "j": 1,
-      "name": "Install and restore the live dict"
-    }
+    "status": "executed",
+    "next": "/cad-verify 3",
+    "updated": "2026-12-08"
   },
   "phases": [
     {
@@ -41,11 +36,11 @@
       "n": 3,
       "name": "Safe install",
       "description": "Install with a timestamped backup, and restore, one command each",
-      "status": "planned",
+      "status": "executed",
       "plans": [
         {
           "file": "PLAN.md",
-          "finished": false
+          "finished": true
         }
       ]
     },
