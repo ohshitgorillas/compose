@@ -35,6 +35,16 @@ def _not_text(node):
     return None
 
 
+def _private_use(text):
+    """The first private-use code point in `text`, as `U+XXXX`, or None. Such a character
+    renders blank on the owner's machine, so a value holding one is malformed input (D-02)."""
+    for ch in text:
+        cp = ord(ch)
+        if 0xE000 <= cp <= 0xF8FF or 0xF0000 <= cp <= 0xFFFFD or 0x100000 <= cp <= 0x10FFFD:
+            return f"U+{cp:04X}"
+    return None
+
+
 def read_file(path):
     """Return (entries, problems): every pair of the file's root mapping, repeats included, in
     file order, and one message per malformed part."""
@@ -68,6 +78,8 @@ def read_file(path):
         bad += [f"value {why}" for why in [_not_text(value)] if why]
         if not bad and value.value == "":
             bad.append("value is empty")
+        if not bad and (cp := _private_use(value.value)):
+            bad.append(f"value holds private-use character {cp}, which renders blank")
         if bad:
             name = repr(key.value) if isinstance(key, yaml.ScalarNode) else "entry"
             problems += [f"{path}:{line}: {name} {why}" for why in bad]

@@ -70,3 +70,14 @@ def test_typed_tilde_is_text(run, write_yaml, tmp_path):
     code, _, _ = run(write_yaml("m.yaml", "t: ~\n"), "-o", out)
     assert code == 0
     assert plutil_json(out)["§"]["t"] == ["insertText:", "~"]
+
+
+@pytest.mark.parametrize("escape, cp", [
+    ("\\uE000", "U+E000"),
+    ("\\uF8FF", "U+F8FF"),
+    ("\\U000F0000", "U+F0000"),
+    ("\\U0010FFFD", "U+10FFFD"),
+])
+def test_private_use_value_is_reported(run, write_yaml, tmp_path, escape, cp):
+    path, err = refused(run, write_yaml, tmp_path, f'ok: 1\ntimes: "x{escape}"\n')
+    assert f"{path}:2: 'times' value holds private-use character {cp}" in err
