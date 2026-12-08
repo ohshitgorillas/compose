@@ -80,3 +80,14 @@ def test_tokens_after_double_dash_never_reach_the_build(scratch, tmp_path, run_i
     assert not out.exists()
     assert not (cli.REPO_ROOT / "build" / "DefaultKeyBinding.dict").exists()
     assert files_under(scratch) == []
+
+
+def test_refused_build_leaves_live_dict_and_backups(live, write_yaml, run_install):
+    (live / "backups").mkdir(parents=True)
+    (live / "DefaultKeyBinding.dict").write_bytes(b"live dict\n")
+    (live / "backups" / "DefaultKeyBinding-20261201-120000.dict").write_bytes(b"old backup\n")
+    before = {p: p.read_bytes() for p in live.rglob("*") if p.is_file()}
+    owner = write_yaml("owner.yaml", "tm: ™\ntm: ™\n")
+    code, _, _ = run_install(owner)
+    assert code != 0
+    assert {p: p.read_bytes() for p in live.rglob("*") if p.is_file()} == before
