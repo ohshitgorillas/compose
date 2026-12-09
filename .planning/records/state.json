@@ -3,14 +3,9 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 5,
-    "status": "planned",
-    "next": "/cad-execute 5",
-    "updated": "2026-12-09",
-    "plan": {
-      "k": 1,
-      "j": 1,
-      "name": "Accents as a mark lead then the letter"
-    }
+    "status": "executed",
+    "next": "/cad-verify 5",
+    "updated": "2026-12-09"
   },
   "phases": [
     {
@@ -65,11 +60,11 @@
       "n": 5,
       "name": "European accents",
       "description": "Spanish, German and French letters as a mark lead then the letter",
-      "status": "planned",
+      "status": "executed",
       "plans": [
         {
           "file": "PLAN.md",
-          "finished": false
+          "finished": true
         }
       ]
     },
