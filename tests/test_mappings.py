@@ -130,7 +130,10 @@ def test_built_dict_is_the_baseline_less_what_left(built):
     assert len(greek) == 48 and greek.keys().isdisjoint(expected)
     expected.update(greek)
     expected["sum"] = "\u2211"
-    assert len(expected) == 211
+    # `~n` and `~N` moved to accents.yaml (phase 5 D-06); `n~` and `N~` stay.
+    del expected["~n"], expected["~N"]
+    assert {k: expected[k] for k in ("n~", "N~")} == {"n~": "ñ", "N~": "Ñ"}
+    assert len(expected) == 209
     seqs = sequences(built)
     assert seqs == expected
     assert {k: seqs[k] for k in ("*y", "*h", "*c", "*q", "*w", "*W", "*S", "sum")} == {
