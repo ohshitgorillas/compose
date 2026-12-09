@@ -3,8 +3,8 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 5,
-    "status": "executed",
-    "next": "/cad-verify 5",
+    "status": "phase complete",
+    "next": "/cad-context 6",
     "updated": "2026-12-09"
   },
   "phases": [
@@ -60,7 +60,7 @@
       "n": 5,
       "name": "European accents",
       "description": "Spanish, German and French letters as a mark lead then the letter",
-      "status": "executed",
+      "status": "complete",
       "plans": [
         {
           "file": "PLAN.md",
@@ -145,22 +145,22 @@
     {
       "id": "ACC-01",
       "phase": 5,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "ACC-02",
       "phase": 5,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "ACC-03",
       "phase": 5,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "ACC-04",
       "phase": 5,
-      "status": "Pending"
+      "status": "Complete"
     }
   ]
 }
