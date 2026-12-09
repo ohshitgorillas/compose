@@ -9,6 +9,7 @@ from conftest import plutil_json, plutil_lint
 ROOT = Path(__file__).parent.parent
 MAPPINGS = ROOT / "mappings.yaml"
 ATTIC = ROOT / "attic.yaml"
+ACCENTS = ROOT / "accents.yaml"
 BASELINE = Path(__file__).parent / "fixtures" / "mappings-27ab56b.yaml"
 
 ATTIC_KEYS = {
@@ -121,7 +122,8 @@ def greek_by_lead():
     return entries
 
 
-def test_built_dict_is_the_baseline_less_what_left(built):
+def owner_expected():
+    """The 209 sequences of mappings.yaml: the baseline less what left, Greek by lead, `sum`."""
     expected = expected_from_baseline()
     assert len(expected) == 185
     for gone in RETIRED_GREEK_NAMES:
@@ -134,12 +136,64 @@ def test_built_dict_is_the_baseline_less_what_left(built):
     del expected["~n"], expected["~N"]
     assert {k: expected[k] for k in ("n~", "N~")} == {"n~": "ñ", "N~": "Ñ"}
     assert len(expected) == 209
+    return expected
+
+
+def test_built_dict_is_the_baseline_less_what_left(built):
     seqs = sequences(built)
-    assert seqs == expected
+    assert seqs == owner_expected()
     assert {k: seqs[k] for k in ("*y", "*h", "*c", "*q", "*w", "*W", "*S", "sum")} == {
         "*y": "\u03b7", "*h": "\u03b8", "*c": "\u03be", "*q": "\u03c8",
         "*w": "\u03c9", "*W": "\u03a9", "*S": "\u03a3", "sum": "\u2211",
     }
+
+
+# Written out by hand, never derived from accents.yaml or unicodedata (phase 5 D-04).
+ACCENT_ROWS = [
+    ("'", "aeiouAEIOU", "áéíóúÁÉÍÓÚ"),
+    ("`", "aeuAEU", "àèùÀÈÙ"),
+    ("^", "aeiouAEIOU", "âêîôûÂÊÎÔÛ"),
+    ('"', "aeiouyAEIOUY", "äëïöüÿÄËÏÖÜŸ"),
+    ("~", "nN", "ñÑ"),
+    (",", "cC", "çÇ"),
+]
+
+
+def accents_expected():
+    expected = {}
+    for lead, bases, letters in ACCENT_ROWS:
+        assert len(bases) == len(letters)
+        expected.update({lead + b: l for b, l in zip(bases, letters)})
+    expected.update({"??": "\u00bf", "!!": "\u00a1"})
+    assert len(expected) == 44
+    return expected
+
+
+def all_keys(tree):
+    for key, node in tree.items():
+        yield key
+        if isinstance(node, dict):
+            yield from all_keys(node)
+
+
+def test_layered_build_with_accents(run, tmp_path):
+    out = tmp_path / "DefaultKeyBinding.dict"
+    code, _, err = run(MAPPINGS, ACCENTS, "-o", out)
+    assert (code, err) == (0, "")  # no accent entry dropped or merged
+    raw = plutil_json(out)["§"]
+    seqs = flatten(raw)
+    accent = accents_expected()
+    assert accent.keys().isdisjoint(owner_expected())
+    assert seqs == {**owner_expected(), **accent}
+    assert len(seqs) == 253
+    pins = {
+        "'e": "é", "`a": "à", '"u': "ü", '"Y': "Ÿ", ",c": "ç", "^o": "ô", "~n": "ñ",
+        "ss": "ß", "SS": "ẞ", "ae": "æ", "AE": "Æ", "oe": "œ", "OE": "Œ",
+    }
+    assert {k: seqs[k] for k in pins} == pins
+    # The raw keys, before unescaping (phase 5 D-01).
+    assert {"\\^", "\\~"} <= raw.keys() and "\\~" in raw["n"]
+    assert set(ESCAPED).isdisjoint(all_keys(raw))  # no bare key at any level
 
 
 def test_keys_stay_as_typed(built):
