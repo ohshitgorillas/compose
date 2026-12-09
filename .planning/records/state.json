@@ -3,14 +3,9 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 6,
-    "status": "planned",
-    "next": "/cad-execute 6",
-    "updated": "2026-12-09",
-    "plan": {
-      "k": 1,
-      "j": 1,
-      "name": "Pinyin tone letters as a third generated layer"
-    }
+    "status": "executed",
+    "next": "/cad-verify 6",
+    "updated": "2026-12-09"
   },
   "phases": [
     {
@@ -77,11 +72,11 @@
       "n": 6,
       "name": "Pinyin tones",
       "description": "Pinyin tone letters with v as the caron lead and v for ü",
-      "status": "planned",
+      "status": "executed",
       "plans": [
         {
           "file": "PLAN.md",
-          "finished": false
+          "finished": true
         }
       ]
     }
