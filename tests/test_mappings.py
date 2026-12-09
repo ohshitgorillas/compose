@@ -10,6 +10,7 @@ ROOT = Path(__file__).parent.parent
 MAPPINGS = ROOT / "mappings.yaml"
 ATTIC = ROOT / "attic.yaml"
 ACCENTS = ROOT / "accents.yaml"
+PINYIN = ROOT / "pinyin.yaml"
 BASELINE = Path(__file__).parent / "fixtures" / "mappings-27ab56b.yaml"
 
 ATTIC_KEYS = {
@@ -199,3 +200,44 @@ def test_layered_build_with_accents(run, tmp_path):
 def test_keys_stay_as_typed(built):
     seqs = sequences(built)
     assert (seqs["No"], seqs["00"], seqs["03"]) == ("№", "‰", "↉")
+
+
+# Written out by hand, never derived from pinyin.yaml or unicodedata (phase 5 D-04, phase 6 D-07).
+# The base `v`/`V` stands for ü/Ü; the ü letters are U+01D6 U+01D8 U+01DA U+01DC and the Ü letters
+# U+01D5 U+01D7 U+01D9 U+01DB.
+PINYIN_ROWS = [
+    ("_", "aeiouvAEIOUV", "āēīōūǖĀĒĪŌŪǕ"),
+    ("'", "aeiouvAEIOUV", "áéíóúǘÁÉÍÓÚǗ"),
+    ("v", "aeiouvAEIOUV", "ǎěǐǒǔǚǍĚǏǑǓǙ"),
+    ("`", "aeiouvAEIOUV", "àèìòùǜÀÈÌÒÙǛ"),
+]
+
+
+def pinyin_expected():
+    expected = {}
+    for lead, bases, letters in PINYIN_ROWS:
+        assert len(bases) == len(letters)
+        expected.update({lead + b: l for b, l in zip(bases, letters)})
+    assert len(expected) == 48
+    return expected
+
+
+def test_layered_build_with_pinyin(run, tmp_path):
+    out = tmp_path / "DefaultKeyBinding.dict"
+    code, _, err = run(MAPPINGS, ACCENTS, PINYIN, "-o", out)
+    assert code == 0
+    notes = err.splitlines()
+    assert len(notes) == 16  # the 16 letters accents.yaml also holds, merged (phase 6 D-01)
+    for note in notes:
+        assert note.startswith(f"{PINYIN}:")
+        assert "merged duplicate" in note and f"same as {ACCENTS}:" in note
+        assert "dropped" not in note
+    seqs = flatten(plutil_json(out)["§"])
+    pinyin = pinyin_expected()
+    assert seqs == {**owner_expected(), **accents_expected(), **pinyin}
+    assert len(seqs) == 285
+    assert len(pinyin.keys() - accents_expected().keys()) == 32
+    pins = {
+        "_<": "≤", "_>": "≥", "'e": "é", "va": "ǎ", "vE": "Ě", "vv": "ǚ", "vV": "Ǚ", "`o": "ò",
+    }
+    assert {k: seqs[k] for k in pins} == pins
