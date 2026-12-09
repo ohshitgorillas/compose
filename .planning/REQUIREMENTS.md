@@ -81,6 +81,10 @@ Deferred. Tracked, not in the current roadmap.
 | GRK-01 | Phase 4 | Complete |
 | GRK-02 | Phase 4 | Complete |
 | GRK-03 | Phase 4 | Complete |
+| ACC-01 | Phase 5 | Pending |
+| ACC-02 | Phase 5 | Pending |
+| ACC-03 | Phase 5 | Pending |
+| ACC-04 | Phase 5 | Pending |
 
 ---
 *Last updated: 2026-12-06 after /cad-adopt*
