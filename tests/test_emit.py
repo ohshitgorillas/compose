@@ -9,6 +9,10 @@ v4: 'back\slash'
 sh: 🤫
 ^2: ²
 ~n: ñ
+n~: ñ
+$x: dollar
+"@x": at
+"#x": hash
 """
 
 
@@ -21,10 +25,16 @@ def test_special_characters_round_trip(run, write_yaml, tmp_path):
     assert {k: v[1] for k, v in tree["v"].items()} == {
         "1": "a}b", "2": 'x": y', "3": 'say "hi"', "4": "back\\slash",
     }
-    assert tree["k"] == {'"': ["insertText:", "quote"], "\\": ["insertText:", "backslash"]}
+    # Keys are escaped at every level (phase 5 D-01); the backslash key is the two characters `\\`.
+    assert tree["k"] == {'"': ["insertText:", "quote"], "\\\\": ["insertText:", "backslash"]}
     assert tree["s"]["h"] == ["insertText:", "🤫"]
-    assert tree["^"]["2"] == ["insertText:", "²"]
-    assert tree["~"]["n"] == ["insertText:", "ñ"]
+    assert tree["\\^"]["2"] == ["insertText:", "²"]
+    assert tree["\\~"]["n"] == ["insertText:", "ñ"]
+    assert tree["n"]["\\~"] == ["insertText:", "ñ"]
+    assert {k: tree[k]["x"][1] for k in ("\\$", "\\@", "\\#")} == {
+        "\\$": "dollar", "\\@": "at", "\\#": "hash",
+    }
+    assert not {"^", "~", "$", "@", "#", "\\"} & tree.keys()
 
 
 def test_sequences_keep_file_order(run, write_yaml, tmp_path):

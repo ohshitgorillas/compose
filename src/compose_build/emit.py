@@ -33,13 +33,25 @@ def _quote(text):
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+# The key binding system reads `^ ~ $ @ #` in a key as the Control, Option, Shift, Command and
+# keypad flags, so an unescaped `^` or `~` binds no key and `§^2` types a literal `^2`. A backslash
+# before the character makes it literal; `\` itself is escaped the same way. This is undocumented
+# and was proven by experiment only, on Darwin 27.0.0 (phase 5 D-01). Octal and hex escapes are
+# refused at load, and `$^` does not fire. Keys only: values are inserted text and stay as typed.
+_KEY_ESCAPED = frozenset("^~$@#\\")
+
+
+def _key(ch):
+    return _quote("\\" + ch if ch in _KEY_ESCAPED else ch)
+
+
 def _render(node, depth, lines):
     pad = "  " * depth
     for key, child in node.items():
         if isinstance(child, str):
-            lines.append(f'{pad}{_quote(key)} = ("insertText:", {_quote(child)});')
+            lines.append(f'{pad}{_key(key)} = ("insertText:", {_quote(child)});')
         else:
-            lines.append(f"{pad}{_quote(key)} = {{")
+            lines.append(f"{pad}{_key(key)} = {{")
             _render(child, depth + 1, lines)
             lines.append(f"{pad}}};")
 

@@ -26,10 +26,21 @@ def built(run, tmp_path):
     return out
 
 
+ESCAPED = "^~$@#\\"
+
+
+def unescape(key):
+    """A dict key as typed: the emitter writes `\\^` for `^` and `\\\\` for `\\` (phase 5 D-01)."""
+    if len(key) == 2 and key[0] == "\\" and key[1] in ESCAPED:
+        return key[1]
+    return key
+
+
 def flatten(tree, prefix=""):
-    """The dict tree as {sequence: inserted text}."""
+    """The dict tree as {sequence as typed: inserted text}."""
     flat = {}
-    for key, node in tree.items():
+    for raw, node in tree.items():
+        key = unescape(raw)
         if isinstance(node, dict):
             flat.update(flatten(node, prefix + key))
         else:
