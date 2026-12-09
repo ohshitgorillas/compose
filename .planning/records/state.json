@@ -3,9 +3,9 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 4,
-    "status": "executed",
-    "next": "/cad-verify 4",
-    "updated": "2026-12-08"
+    "status": "phase complete",
+    "next": "/cad-context 5",
+    "updated": "2026-12-09"
   },
   "phases": [
     {
@@ -48,7 +48,7 @@
       "n": 4,
       "name": "Greek by lead",
       "description": "Greek as * then a letter, names kept for the hard ones",
-      "status": "executed",
+      "status": "complete",
       "plans": [
         {
           "file": "PLAN.md",
@@ -125,17 +125,17 @@
     {
       "id": "GRK-01",
       "phase": 4,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "GRK-02",
       "phase": 4,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "GRK-03",
       "phase": 4,
-      "status": "Pending"
+      "status": "Complete"
     }
   ]
 }
