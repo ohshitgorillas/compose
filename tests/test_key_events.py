@@ -11,12 +11,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 MAPPINGS = ROOT / "mappings.yaml"
+ACCENTS = ROOT / "accents.yaml"
 
 # Unshifted, none of the escaped characters, and prefix-free against every real sequence.
 SENTINEL = ("qz", "sentinel-5")
 
 EXPECTED = {
-    "^2": "²", "~=": "≈", "=~": "≈", "n~": "ñ", "*l": "λ",
+    "'e": "é", '"U': "Ü", ",c": "ç", "^o": "ô", "~n": "ñ", "`a": "à", "^O": "Ô", "~N": "Ñ",
+    "??": "¿", "!!": "¡", "^2": "²", "~=": "≈", "=~": "≈", "n~": "ñ", "*l": "λ",
 }
 
 
@@ -34,7 +36,7 @@ def test_leads_fire_when_typed(run, write_yaml, key_probe, tmp_path):
     sentinel = write_yaml("sentinel.yaml", f"{seq}: {value}\n")
     home = tmp_path / "home"
     out = home / "Library" / "KeyBindings" / "DefaultKeyBinding.dict"
-    code, _, err = run(MAPPINGS, sentinel, "-o", out)
+    code, _, err = run(MAPPINGS, ACCENTS, sentinel, "-o", out)
     assert (code, err) == (0, "")
     seqs = list(EXPECTED) + [seq]
     typed = type_sequences(key_probe, home, seqs)
