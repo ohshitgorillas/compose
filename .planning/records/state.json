@@ -2,9 +2,9 @@
   "layout": 1,
   "cycleOpen": false,
   "cursor": {
-    "phase": 6,
-    "status": "phase complete",
-    "next": "/cad-milestone - the audit gate precedes any ship",
+    "phase": 1,
+    "status": "ready to plan",
+    "next": "/cad-phase add",
     "updated": "2026-12-10"
   },
   "phases": [],
