@@ -1,6 +1,6 @@
 # State
 
 Phase: 6 of 6 (Pinyin tones)
-Status: executed
-Next: /cad-verify 6
-Updated: 2026-12-09
+Status: phase complete
+Next: /cad-milestone - the audit gate precedes any ship
+Updated: 2026-12-10

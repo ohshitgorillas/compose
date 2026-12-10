@@ -85,8 +85,8 @@ Deferred. Tracked, not in the current roadmap.
 | ACC-02 | Phase 5 | Complete |
 | ACC-03 | Phase 5 | Complete |
 | ACC-04 | Phase 5 | Complete |
-| PIN-01 | Phase 6 | Pending |
-| PIN-02 | Phase 6 | Pending |
+| PIN-01 | Phase 6 | Complete |
+| PIN-02 | Phase 6 | Complete |
 
 ---
 *Last updated: 2026-12-06 after /cad-adopt*

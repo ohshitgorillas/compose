@@ -3,9 +3,9 @@
   "cycleOpen": true,
   "cursor": {
     "phase": 6,
-    "status": "executed",
-    "next": "/cad-verify 6",
-    "updated": "2026-12-09"
+    "status": "phase complete",
+    "next": "/cad-milestone - the audit gate precedes any ship",
+    "updated": "2026-12-10"
   },
   "phases": [
     {
@@ -72,7 +72,7 @@
       "n": 6,
       "name": "Pinyin tones",
       "description": "Pinyin tone letters with v as the caron lead and v for ü",
-      "status": "executed",
+      "status": "complete",
       "plans": [
         {
           "file": "PLAN.md",
@@ -170,12 +170,12 @@
     {
       "id": "PIN-01",
       "phase": 6,
-      "status": "Pending"
+      "status": "Complete"
     },
     {
       "id": "PIN-02",
       "phase": 6,
-      "status": "Pending"
+      "status": "Complete"
     }
   ]
 }

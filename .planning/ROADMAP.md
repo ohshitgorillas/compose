@@ -11,7 +11,7 @@ The build comes first, because every later change is checked by it: nothing can 
 - [x] **Phase 3: Safe install** - Install with a timestamped backup, and restore, one command each
 - [x] **Phase 4: Greek by lead** - Greek as * then a letter, names kept for the hard ones
 - [x] **Phase 5: European accents** - Spanish, German and French letters as a mark lead then the letter
-- [ ] **Phase 6: Pinyin tones** - Pinyin tone letters with v as the caron lead and v for ü
+- [x] **Phase 6: Pinyin tones** - Pinyin tone letters with v as the caron lead and v for ü
 
 ## Phase Details
 
