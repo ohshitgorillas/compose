@@ -44,6 +44,35 @@ Committed scope. Each maps to exactly one roadmap phase.
 - [ ] **PIN-01**: User can type ā á ǎ à and the same four tones on e, i, o and u, plus capitals, with `_` (macron), `'` (acute), `v` (caron) and `` ` `` (grave) as leads.
 - [ ] **PIN-02**: User can type ǖ ǘ ǚ ǜ (and capitals) with `v` standing for ü: `_v`, `'v`, `vv`, `` `v ``.
 
+## Shipped
+
+Delivered and verified. Kept as rows for shipped-scope trace; git history
+holds the full requirement text. Archived out of `## Traceability` so a new
+milestone's audit starts clean (the audit seam parses only the Traceability
+table).
+
+| Requirement | Phase | Status | Milestone |
+|-------------|-------|--------|-----------|
+| BLD-01 | 1 | Complete | v1.0 |
+| BLD-02 | 1 | Complete | v1.0 |
+| BLD-03 | 1 | Complete | v1.0 |
+| BLD-04 | 1 | Complete | v1.0 |
+| MAP-01 | 2 | Complete | v1.0 |
+| MAP-02 | 2 | Complete | v1.0 |
+| MAP-03 | 2 | Complete | v1.0 |
+| MAP-04 | 2 | Complete | v1.0 |
+| INST-01 | 3 | Complete | v1.0 |
+| INST-02 | 3 | Complete | v1.0 |
+| GRK-01 | 4 | Complete | v1.0 |
+| GRK-02 | 4 | Complete | v1.0 |
+| GRK-03 | 4 | Complete | v1.0 |
+| ACC-01 | 5 | Complete | v1.0 |
+| ACC-02 | 5 | Complete | v1.0 |
+| ACC-03 | 5 | Complete | v1.0 |
+| ACC-04 | 5 | Complete | v1.0 |
+| PIN-01 | 6 | Complete | v1.0 |
+| PIN-02 | 6 | Complete | v1.0 |
+
 ## v2 Requirements
 
 Deferred. Tracked, not in the current roadmap.
@@ -68,25 +97,6 @@ Deferred. Tracked, not in the current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BLD-01 | Phase 1 | Complete |
-| BLD-02 | Phase 1 | Complete |
-| BLD-03 | Phase 1 | Complete |
-| BLD-04 | Phase 1 | Complete |
-| MAP-01 | Phase 2 | Complete |
-| MAP-02 | Phase 2 | Complete |
-| MAP-03 | Phase 2 | Complete |
-| MAP-04 | Phase 2 | Complete |
-| INST-01 | Phase 3 | Complete |
-| INST-02 | Phase 3 | Complete |
-| GRK-01 | Phase 4 | Complete |
-| GRK-02 | Phase 4 | Complete |
-| GRK-03 | Phase 4 | Complete |
-| ACC-01 | Phase 5 | Complete |
-| ACC-02 | Phase 5 | Complete |
-| ACC-03 | Phase 5 | Complete |
-| ACC-04 | Phase 5 | Complete |
-| PIN-01 | Phase 6 | Complete |
-| PIN-02 | Phase 6 | Complete |
 
 ---
 *Last updated: 2026-12-06 after /cad-adopt*
