@@ -111,6 +111,7 @@ RETIRED_GREEK_NAMES = {
     "alpha", "beta", "gamma", "Gamma", "delta", "Delta", "epsilon", "zeta",
     "iota", "kappa", "lambda", "Lambda", "mu", "nu", "pi", "Pi", "rho",
     "sigma", "Sigma", "tau", "phi", "Phi", "chi",
+    "theta", "Theta",  # retired after v1.0 so `th` can give thorn; θ is `*h`
 }
 
 
@@ -137,10 +138,11 @@ def owner_expected():
     # `~n` and `~N` moved to accents.yaml (phase 5 D-06); `n~` and `N~` stay.
     del expected["~n"], expected["~N"]
     assert {k: expected[k] for k in ("n~", "N~")} == {"n~": "ñ", "N~": "Ñ"}
-    # Written by code point, never read from mappings.yaml: å Å ø Ø ł Ł đ Đ ð Ð.
+    # Written by code point, never read from mappings.yaml: å Å ø Ø ł Ł đ Đ ð Ð þ Þ.
     added = {
         "oa": "\u00e5", "oA": "\u00c5", "/o": "\u00f8", "/O": "\u00d8", "/l": "\u0142",
         "/L": "\u0141", "/d": "\u0111", "/D": "\u0110", "dh": "\u00f0", "DH": "\u00d0",
+        "th": "\u00fe", "TH": "\u00de",
     }
     assert added.keys().isdisjoint(expected)
     expected.update(added)

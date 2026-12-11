@@ -123,8 +123,6 @@ sum: ∑
 "*Q": Ψ
 "*W": Ω
 eta: η
-theta: θ
-Theta: Θ
 xi: ξ
 Xi: Ξ
 psi: ψ
@@ -153,6 +151,8 @@ oA: Å
 /D: Đ
 dh: ð
 DH: Ð
+th: þ
+TH: Þ
 
 # misc
 ss: ß
