@@ -30,6 +30,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ Helium isotopes `3h` ³He `4h` ⁴He, and `=-` `-=` ≡ (identical to, defined as), on the owner's request after the v1.0 close - task
 - ✓ More math, `int` ∫ `part` ∂ `prop` ∝ `inc` ∆ `elem` ∈ `perp` ⊥, on the owner's request after the v1.0 close - task
 - ✓ More isotopes, `2h` ²H `8u` ²³⁸U `5u` ²³⁵U `40a` ⁴⁰Ar and `4p`-`8p` ²⁰⁴Pb-²⁰⁸Pb, on the owner's request after the v1.0 close - task
+- ✓ Thorium isotopes, `0t` ²³⁰Th `2t` ²³²Th, on the owner's request after the v1.0 close - task
 
 ### Active
 
