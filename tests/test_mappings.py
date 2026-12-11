@@ -161,7 +161,7 @@ def owner_expected():
     assert halves.keys().isdisjoint(expected)
     expected.update(halves)
     # Helium isotopes added after v1.0: a superscript mass number, then He.
-    isotopes = {"3he": "\u00b3He", "4he": "\u2074He"}
+    isotopes = {"3h": "\u00b3He", "4h": "\u2074He"}
     assert isotopes.keys().isdisjoint(expected)
     expected.update(isotopes)
     # Identical to / defined as, added after v1.0, typed either way round like `=/` and `/=`.

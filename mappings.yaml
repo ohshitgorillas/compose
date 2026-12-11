@@ -78,8 +78,8 @@ sum: ∑
 -=: ≡   # identical to / defined as
 
 # isotopes
-"3he": "³He"   # HELIUM-3
-"4he": "⁴He"   # HELIUM-4
+"3h": "³He"   # HELIUM-3
+"4h": "⁴He"   # HELIUM-4
 
 
 # greek
