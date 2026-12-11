@@ -164,6 +164,10 @@ def owner_expected():
     isotopes = {"3he": "\u00b3He", "4he": "\u2074He"}
     assert isotopes.keys().isdisjoint(expected)
     expected.update(isotopes)
+    # Identical to / defined as, added after v1.0, typed either way round like `=/` and `/=`.
+    identical = {"=-": "\u2261", "-=": "\u2261"}
+    assert identical.keys().isdisjoint(expected)
+    expected.update(identical)
     return expected
 
 

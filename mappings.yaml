@@ -74,6 +74,8 @@ sum: ∑
 =~: ≈   # approx equals
 /=: ≠   # not equal to
 =/: ≠   # not equal to
+=-: ≡   # identical to / defined as
+-=: ≡   # identical to / defined as
 
 # isotopes
 "3he": "³He"   # HELIUM-3
