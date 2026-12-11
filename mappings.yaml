@@ -46,10 +46,10 @@ ctrl: ⌃
 "03": "↉"  # VULGAR FRACTION ZERO THIRDS
 
 # money
-c|: ¢
-L-: £
-E=: €
-Y=: ¥
+"|c": ¢
+"-L": £
+"=E": €
+"=Y": ¥
 
 # math
 ^1: ¹

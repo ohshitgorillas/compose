@@ -146,6 +146,12 @@ def owner_expected():
     }
     assert added.keys().isdisjoint(expected)
     expected.update(added)
+    # Money puts the symbol first after v1.0: `|c` `-L` `=E` `=Y` replace `c|` `L-` `E=` `Y=`.
+    for gone in ("c|", "L-", "E=", "Y="):
+        del expected[gone]
+    money = {"|c": "\u00a2", "-L": "\u00a3", "=E": "\u20ac", "=Y": "\u00a5"}
+    assert money.keys().isdisjoint(expected)
+    expected.update(money)
     return expected
 
 
