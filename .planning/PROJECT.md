@@ -23,6 +23,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ Pinyin tone letters, with `v` as the caron lead and `v` standing for ü - v1.0
 - ✓ å Å ø Ø (`oa` `oA` `/o` `/O`) and every letter that takes a tilde, ã ẽ ĩ õ ũ ṽ ỹ and capitals (`~` then the letter), added on the owner's request after the v1.0 close - task
 - ✓ Central and Eastern European letters: acute, circumflex, cedilla and caron (`v`) leads on consonants and y, plus ł đ ð þ as `/l` `/d` `dh` `th`, added on the owner's request after the v1.0 close - task
+- ✓ Money puts the symbol first, `|c` ¢ `-L` £ `=E` € `=Y` ¥, replacing `c|` `L-` `E=` `Y=`, on the owner's request after the v1.0 close - task
 
 ### Active
 
