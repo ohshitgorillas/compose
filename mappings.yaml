@@ -89,6 +89,8 @@ perp: ⊥   # perpendicular
 "2h": "²H"   # DEUTERIUM
 "8u": "²³⁸U"   # URANIUM-238
 "5u": "²³⁵U"   # URANIUM-235
+"0t": "²³⁰Th"   # THORIUM-230
+"2t": "²³²Th"   # THORIUM-232
 "40a": "⁴⁰Ar"   # ARGON-40
 "4p": "²⁰⁴Pb"   # LEAD-204
 "5p": "²⁰⁵Pb"   # LEAD-205

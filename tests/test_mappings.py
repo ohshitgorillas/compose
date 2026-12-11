@@ -185,6 +185,10 @@ def owner_expected():
     }
     assert more_isotopes.keys().isdisjoint(expected)
     expected.update(more_isotopes)
+    # Thorium added after v1.0: 0t gives 230Th, 2t gives 232Th.
+    thorium = {"0t": "\u00b2\u00b3\u2070Th", "2t": "\u00b2\u00b3\u00b2Th"}
+    assert thorium.keys().isdisjoint(expected)
+    expected.update(thorium)
     return expected
 
 
