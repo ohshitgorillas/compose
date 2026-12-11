@@ -75,6 +75,10 @@ sum: ∑
 /=: ≠   # not equal to
 =/: ≠   # not equal to
 
+# isotopes
+"3he": "³He"   # HELIUM-3
+"4he": "⁴He"   # HELIUM-4
+
 
 # greek
 "*a": α

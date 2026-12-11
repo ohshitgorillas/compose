@@ -160,6 +160,10 @@ def owner_expected():
     halves = {"12": "\u00bd", "14": "\u00bc", "34": "\u00be"}
     assert halves.keys().isdisjoint(expected)
     expected.update(halves)
+    # Helium isotopes added after v1.0: a superscript mass number, then He.
+    isotopes = {"3he": "\u00b3He", "4he": "\u2074He"}
+    assert isotopes.keys().isdisjoint(expected)
+    expected.update(isotopes)
     return expected
 
 
