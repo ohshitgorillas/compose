@@ -135,9 +135,9 @@ def owner_expected():
     assert len(greek) == 48 and greek.keys().isdisjoint(expected)
     expected.update(greek)
     expected["sum"] = "\u2211"
-    # `~n` and `~N` moved to accents.yaml (phase 5 D-06); `n~` and `N~` stay.
-    del expected["~n"], expected["~N"]
-    assert {k: expected[k] for k in ("n~", "N~")} == {"n~": "ñ", "N~": "Ñ"}
+    # `~n` and `~N` moved to accents.yaml (phase 5 D-06); the letter-first `n~` and `N~` left
+    # after v1.0, so ñ and Ñ are only `~n` and `~N`.
+    del expected["~n"], expected["~N"], expected["n~"], expected["N~"]
     # Written by code point, never read from mappings.yaml: å Å ø Ø ł Ł đ Đ ð Ð þ Þ.
     added = {
         "oa": "\u00e5", "oA": "\u00c5", "/o": "\u00f8", "/O": "\u00d8", "/l": "\u0142",
@@ -207,7 +207,7 @@ def test_layered_build_with_accents(run, tmp_path):
     }
     assert {k: seqs[k] for k in pins} == pins
     # The raw keys, before unescaping (phase 5 D-01).
-    assert {"\\^", "\\~"} <= raw.keys() and "\\~" in raw["n"]
+    assert {"\\^", "\\~"} <= raw.keys() and "\\~" in raw["="]
     assert set(ESCAPED).isdisjoint(all_keys(raw))  # no bare key at any level
 
 
