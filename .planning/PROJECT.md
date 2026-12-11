@@ -38,7 +38,7 @@ No cycle open.
   - Shipped rows are in REQUIREMENTS.md `## Shipped`.
   - Phase narrative (CONTEXT, PLAN, SUMMARY, UAT, reviews) is in `.planning/_archive-v1.0/`.
   - Recall residue is in `.planning/records/ARCHIVE.md` under `## v1.0`.
-- Outstanding: merging `cadence/v1.0` into `master` is `/cad-land`'s job. No remote is configured, and the owner decided this project works locally with no forge.
+- Outstanding: merging `cadence/v1.0` into `master` is `/cad-land`'s job. The remote `origin` is the public GitHub repository `ohshitgorillas/compose`, which the owner made on 2026-12-10.
 - Deferred to v2: DISC-01 (cheat sheet) and REACH-01 (Compose outside Cocoa apps).
 
 ### Out of Scope
@@ -59,7 +59,7 @@ No cycle open.
 - **No timeout:** `DefaultKeyBinding.dict` fires as soon as a sequence matches, so a sequence is unreachable if a shorter one is its prefix. The build reports or refuses every such shadow rather than resolving it silently.
 - **Modifier characters in keys:** `DefaultKeyBinding.dict` reads `^ ~ $ @ #` in a key as modifier flags. The emitter backslash-escapes them, and `\` too, so `§^2` and `§~n` fire. This is undocumented by Apple and was proven by experiment on Darwin 27.0.0. The key-event probe pins it.
 - **Karabiner:** on Apple keyboards (vendor 1452) `non_us_backslash` is remapped to the grave key, so `§` comes only from the QMK boards.
-- **Testing:** focused scope, pytest with 85% line and branch coverage over `src/**`. No code host is configured, and by the owner's decision none will be, so tests run locally only.
+- **Testing:** focused scope, pytest with 85% line and branch coverage over `src/**`. `.github/workflows/test.yml` runs the suite and the coverage gate on macOS for every push to `origin` on GitHub.
 
 ## Constraints
 
