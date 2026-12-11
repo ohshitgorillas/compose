@@ -31,6 +31,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ More math, `int` ∫ `part` ∂ `prop` ∝ `inc` ∆ `elem` ∈ `perp` ⊥, on the owner's request after the v1.0 close - task
 - ✓ More isotopes, `2h` ²H `8u` ²³⁸U `5u` ²³⁵U `40a` ⁴⁰Ar and `4p`-`8p` ²⁰⁴Pb-²⁰⁸Pb, on the owner's request after the v1.0 close - task
 - ✓ Thorium isotopes, `0t` ²³⁰Th `2t` ²³²Th, on the owner's request after the v1.0 close - task
+- ✓ IPA as `[` then the keystrokes of SIL's IPA keyboard, `[e=` ə `[s=` ʃ `[n>` ŋ, 154 sequences in the generated `ipa.yaml`; a superscript is `^` first (`[^h` ʰ) and a sequence another one starts with ends in `.` (`[}.` ˈ), on the owner's request after the v1.0 close - task
 
 ### Active
 
@@ -57,9 +58,9 @@ No cycle open.
 
 - **Layout:**
   - The owner's file is `mappings.yaml`. It is the top layer.
-  - The generated lower layers are `accents.yaml` and `pinyin.yaml`.
+  - The generated lower layers are `accents.yaml`, `pinyin.yaml` and `ipa.yaml`.
   - `attic.yaml` holds the moved emoji. The build does not load it.
-  - The `compose_build` package lives in `src/compose_build/`: `python -m compose_build mappings.yaml accents.yaml pinyin.yaml` builds the dict, and `.install` and `.restore` put it live or take it back.
+  - The `compose_build` package lives in `src/compose_build/`: `python -m compose_build mappings.yaml accents.yaml pinyin.yaml ipa.yaml` builds the dict, and `.install` and `.restore` put it live or take it back.
   - Tests live in `tests/`. They include an AppKit key-event probe that types sequences against a scratch dict.
   - `compose/` is the old gen-compose venv. The build no longer uses it.
 - **No timeout:** `DefaultKeyBinding.dict` fires as soon as a sequence matches, so a sequence is unreachable if a shorter one is its prefix. The build reports or refuses every such shadow rather than resolving it silently.
