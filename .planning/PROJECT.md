@@ -28,6 +28,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ `del` gives ⌦, replacing `delete`, on the owner's request after the v1.0 close - task
 - ✓ Halves and quarters, `12` ½ `14` ¼ `34` ¾, on the owner's request after the v1.0 close - task
 - ✓ Helium isotopes `3h` ³He `4h` ⁴He, and `=-` `-=` ≡ (identical to, defined as), on the owner's request after the v1.0 close - task
+- ✓ More math, `int` ∫ `part` ∂ `prop` ∝ `inc` ∆ `elem` ∈ `perp` ⊥, on the owner's request after the v1.0 close - task
 
 ### Active
 
