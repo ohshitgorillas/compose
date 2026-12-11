@@ -22,7 +22,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ Accented letters for Spanish, German and French, generated from Unicode data - v1.0
 - ✓ Pinyin tone letters, with `v` as the caron lead and `v` standing for ü - v1.0
 - ✓ å Å ø Ø (`oa` `oA` `/o` `/O`) and every letter that takes a tilde, ã ẽ ĩ õ ũ ṽ ỹ and capitals (`~` then the letter), added on the owner's request after the v1.0 close - task
-- ✓ Central and Eastern European letters: acute, circumflex, cedilla and caron (`v`) leads on consonants and y, plus ł đ ð as `/l` `/d` `dh`, added on the owner's request after the v1.0 close - task
+- ✓ Central and Eastern European letters: acute, circumflex, cedilla and caron (`v`) leads on consonants and y, plus ł đ ð þ as `/l` `/d` `dh` `th`, added on the owner's request after the v1.0 close - task
 
 ### Active
 
@@ -74,7 +74,7 @@ No cycle open.
 | Layered files with the owner's layer on top | Added sets must never override or shadow the owner's names (owner's decision, 2026-12-06) | ✓ good - shipped v1.0 |
 | Accents use a mark lead then the letter (`'e` é, `` `e `` è, `"u` ü, `,c` ç, `^o` ô, `~n` ñ, `_a` ā) | None of the owner's names start with `'` `` ` `` `,` `"`, so accents cannot collide with words | ✓ good - shipped v1.0 (`^` and `~` need the key escape above) |
 | `v` is the caron lead, and `v` stands for ü in pinyin (`§va` ǎ, `§vv` ǚ) | A caron looks like a small v; pinyin typists already write ü as v (owner's decision, 2026-12-06) | ✓ good - shipped v1.0 |
-| Greek is `*` then a letter (RFC 1345 letters); only `eta`, `theta`, `xi`, `psi`, `omega` and their capitals keep names; `Sigma` becomes `sum` (∑) | Spelled-out names caused most collisions (mu/mushroom, up/upsilon, chi/chili); names stay where the letter is hard to recall (owner's decision, 2026-12-06) | ✓ good - shipped v1.0 |
+| Greek is `*` then a letter (RFC 1345 letters); only `eta`, `xi`, `psi`, `omega` and their capitals keep names (`theta` and `Theta` were dropped after v1.0 so `th` and `TH` give þ and Þ; θ is `*h`); `Sigma` becomes `sum` (∑) | Spelled-out names caused most collisions (mu/mushroom, up/upsilon, chi/chili); names stay where the letter is hard to recall (owner's decision, 2026-12-06) | ✓ good - shipped v1.0 |
 | The 13 emoji that clash with another sequence move to an unloaded attic file; the other 76 stay | Owner's decision (2026-12-07), replacing the earlier cut to `lol`, `rofl` and `sob`; the attic keeps the moved ones restorable | ✓ good - shipped v1.0 |
 
 ---
