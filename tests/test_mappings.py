@@ -124,7 +124,8 @@ def greek_by_lead():
 
 
 def owner_expected():
-    """The 209 sequences of mappings.yaml: the baseline less what left, Greek by lead, `sum`."""
+    """The 213 sequences of mappings.yaml: the baseline less what left, Greek by lead, `sum`, and
+    the four Scandinavian letters."""
     expected = expected_from_baseline()
     assert len(expected) == 185
     for gone in RETIRED_GREEK_NAMES:
@@ -136,7 +137,11 @@ def owner_expected():
     # `~n` and `~N` moved to accents.yaml (phase 5 D-06); `n~` and `N~` stay.
     del expected["~n"], expected["~N"]
     assert {k: expected[k] for k in ("n~", "N~")} == {"n~": "ñ", "N~": "Ñ"}
-    assert len(expected) == 209
+    # Written by code point, never read from mappings.yaml: å Å ø Ø.
+    scandinavian = {"oa": "\u00e5", "oA": "\u00c5", "/o": "\u00f8", "/O": "\u00d8"}
+    assert scandinavian.keys().isdisjoint(expected)
+    expected.update(scandinavian)
+    assert len(expected) == 213
     return expected
 
 
@@ -155,7 +160,7 @@ ACCENT_ROWS = [
     ("`", "aeuAEU", "àèùÀÈÙ"),
     ("^", "aeiouAEIOU", "âêîôûÂÊÎÔÛ"),
     ('"', "aeiouyAEIOUY", "äëïöüÿÄËÏÖÜŸ"),
-    ("~", "nN", "ñÑ"),
+    ("~", "anAN", "ãñÃÑ"),
     (",", "cC", "çÇ"),
 ]
 
@@ -166,7 +171,7 @@ def accents_expected():
         assert len(bases) == len(letters)
         expected.update({lead + b: l for b, l in zip(bases, letters)})
     expected.update({"??": "\u00bf", "!!": "\u00a1"})
-    assert len(expected) == 44
+    assert len(expected) == 46
     return expected
 
 
@@ -186,7 +191,7 @@ def test_layered_build_with_accents(run, tmp_path):
     accent = accents_expected()
     assert accent.keys().isdisjoint(owner_expected())
     assert seqs == {**owner_expected(), **accent}
-    assert len(seqs) == 253
+    assert len(seqs) == 259
     pins = {
         "'e": "é", "`a": "à", '"u': "ü", '"Y': "Ÿ", ",c": "ç", "^o": "ô", "~n": "ñ",
         "ss": "ß", "SS": "ẞ", "ae": "æ", "AE": "Æ", "oe": "œ", "OE": "Œ",
@@ -235,7 +240,7 @@ def test_layered_build_with_pinyin(run, tmp_path):
     seqs = flatten(plutil_json(out)["§"])
     pinyin = pinyin_expected()
     assert seqs == {**owner_expected(), **accents_expected(), **pinyin}
-    assert len(seqs) == 285
+    assert len(seqs) == 291
     assert len(pinyin.keys() - accents_expected().keys()) == 32
     pins = {
         "_<": "≤", "_>": "≥", "'e": "é", "va": "ǎ", "vE": "Ě", "vv": "ǚ", "vV": "Ǚ", "`o": "ò",

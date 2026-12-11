@@ -140,6 +140,12 @@ oe: œ
 Wynn: Ƿ
 wynn: ƿ
 
+# scandinavian
+oa: å
+oA: Å
+/o: ø
+/O: Ø
+
 # misc
 ss: ß
 SS: ẞ

@@ -16,7 +16,7 @@ LEADS = [
     ("grave", "`", "̀", "aeu"),
     ("circumflex", "^", "̂", "aeiou"),
     ("diaeresis", '"', "̈", "aeiouy"),
-    ("tilde", "~", "̃", "n"),
+    ("tilde", "~", "̃", "an"),
     ("cedilla", ",", "̧", "c"),
 ]
 # Punctuation with no composition, stated by code point.
