@@ -146,6 +146,14 @@ oA: Å
 /o: ø
 /O: Ø
 
+# polish, croatian, icelandic
+/l: ł
+/L: Ł
+/d: đ
+/D: Đ
+dh: ð
+DH: Ð
+
 # misc
 ss: ß
 SS: ẞ

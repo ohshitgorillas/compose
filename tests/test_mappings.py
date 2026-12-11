@@ -125,7 +125,7 @@ def greek_by_lead():
 
 def owner_expected():
     """The sequences of mappings.yaml: the baseline less what left, Greek by lead, `sum`, and the
-    four Scandinavian letters."""
+    letters added after v1.0."""
     expected = expected_from_baseline()
     assert len(expected) == 185
     for gone in RETIRED_GREEK_NAMES:
@@ -137,10 +137,13 @@ def owner_expected():
     # `~n` and `~N` moved to accents.yaml (phase 5 D-06); `n~` and `N~` stay.
     del expected["~n"], expected["~N"]
     assert {k: expected[k] for k in ("n~", "N~")} == {"n~": "ñ", "N~": "Ñ"}
-    # Written by code point, never read from mappings.yaml: å Å ø Ø.
-    scandinavian = {"oa": "\u00e5", "oA": "\u00c5", "/o": "\u00f8", "/O": "\u00d8"}
-    assert scandinavian.keys().isdisjoint(expected)
-    expected.update(scandinavian)
+    # Written by code point, never read from mappings.yaml: å Å ø Ø ł Ł đ Đ ð Ð.
+    added = {
+        "oa": "\u00e5", "oA": "\u00c5", "/o": "\u00f8", "/O": "\u00d8", "/l": "\u0142",
+        "/L": "\u0141", "/d": "\u0111", "/D": "\u0110", "dh": "\u00f0", "DH": "\u00d0",
+    }
+    assert added.keys().isdisjoint(expected)
+    expected.update(added)
     return expected
 
 
@@ -155,12 +158,13 @@ def test_built_dict_is_the_baseline_less_what_left(built):
 
 # Written out by hand, never derived from accents.yaml or unicodedata (phase 5 D-04).
 ACCENT_ROWS = [
-    ("'", "aeiouAEIOU", "áéíóúÁÉÍÓÚ"),
+    ("'", "aeioucnszylrAEIOUCNSZYLR", "áéíóúćńśźýĺŕÁÉÍÓÚĆŃŚŹÝĹŔ"),
     ("`", "aeuAEU", "àèùÀÈÙ"),
-    ("^", "aeiouAEIOU", "âêîôûÂÊÎÔÛ"),
+    ("^", "aeioucghjswyAEIOUCGHJSWY", "âêîôûĉĝĥĵŝŵŷÂÊÎÔÛĈĜĤĴŜŴŶ"),
     ('"', "aeiouyAEIOUY", "äëïöüÿÄËÏÖÜŸ"),
     ("~", "aeinouvyAEINOUVY", "ãẽĩñõũṽỹÃẼĨÑÕŨṼỸ"),
-    (",", "cC", "çÇ"),
+    (",", "cstgklnrCSTGKLNR", "çşţģķļņŗÇŞŢĢĶĻŅŖ"),
+    ("v", "cdglnrstzCDGLNRSTZ", "čďǧľňřšťžČĎǦĽŇŘŠŤŽ"),
 ]
 
 

@@ -1,7 +1,7 @@
 """python -m compose_build.accents
 
-Write accents.yaml at the repo root, wherever the command is run from: the Spanish, German and
-French letters as a mark lead then the letter, plus `??` and `!!` (phase 5 D-02, D-04). Each letter
+Write accents.yaml at the repo root, wherever the command is run from: the European accented
+letters as a mark lead then the letter, plus `??` and `!!` (phase 5 D-02, D-04). Each letter
 is the NFC composition of its base and combining mark, so none is written here as a literal
 (D-05). A pair that does not compose to one code point refuses the run and leaves the file as it was.
 """
@@ -12,12 +12,14 @@ from .__main__ import REPO_ROOT
 
 # (name, lead, combining mark, lower-case bases); each base is also generated as a capital.
 LEADS = [
-    ("acute", "'", "́", "aeiou"),
+    ("acute", "'", "́", "aeioucnszylr"),
     ("grave", "`", "̀", "aeu"),
-    ("circumflex", "^", "̂", "aeiou"),
+    ("circumflex", "^", "̂", "aeioucghjswy"),
     ("diaeresis", '"', "̈", "aeiouy"),
     ("tilde", "~", "̃", "aeinouvy"),
-    ("cedilla", ",", "̧", "c"),
+    ("cedilla", ",", "̧", "cstgklnr"),
+    # Consonants only: pinyin.yaml holds the caron vowels under the same `v` lead.
+    ("caron", "v", "̌", "cdglnrstz"),
 ]
 # Punctuation with no composition, stated by code point.
 PUNCTUATION = [("??", "¿"), ("!!", "¡")]
