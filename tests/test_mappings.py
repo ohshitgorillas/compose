@@ -168,6 +168,13 @@ def owner_expected():
     identical = {"=-": "\u2261", "-=": "\u2261"}
     assert identical.keys().isdisjoint(expected)
     expected.update(identical)
+    # More math added after v1.0: integral, partial, proportional, increment, element of, perpendicular.
+    math = {
+        "int": "\u222b", "part": "\u2202", "prop": "\u221d", "inc": "\u2206",
+        "elem": "\u2208", "perp": "\u22a5",
+    }
+    assert math.keys().isdisjoint(expected)
+    expected.update(math)
     return expected
 
 

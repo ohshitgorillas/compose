@@ -76,6 +76,12 @@ sum: ∑
 =/: ≠   # not equal to
 =-: ≡   # identical to / defined as
 -=: ≡   # identical to / defined as
+int: ∫   # integral
+part: ∂   # partial derivative
+prop: ∝   # proportional to
+inc: ∆   # increment (change in); Greek capital delta is *D
+elem: ∈   # element of
+perp: ⊥   # perpendicular
 
 # isotopes
 "3h": "³He"   # HELIUM-3
