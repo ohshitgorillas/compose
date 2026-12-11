@@ -4,6 +4,8 @@ Write ipa.yaml at the repo root, wherever the command is run from: the Internati
 Alphabet as `[` then the keystrokes of SIL's IPA keyboard (help.keyman.com/keyboard/sil_ipa, version
 1.8.7), a lower layer below pinyin.yaml. `[e=` is ə, `[s=` is ʃ, `[n>` is ŋ. The table leaves out
 the rows SIL marks withdrawn, superseded or not IPA usage, and the letters that type themselves.
+Where the help page's tables disagree, the keyboard source (sil_ipa.kmn) decides: ʏ is `y=` and
+`#12` is ˨˧.
 
 Two changes from SIL keep every sequence typable, since the dict has no timeout:
 - A superscript is `^` and then the symbol's keystrokes (`[^h` ʰ, `[^e=` ᵊ). SIL types the `^`
@@ -113,7 +115,7 @@ TABLE = [
         ("U=", "0289", "close central rounded vowel"),
         ("u<", "028A", "near-close near-back rounded vowel"),
         ("u>", "028C", "open-mid back unrounded vowel"),
-        ("Y=", "028F", "near-close near-front rounded vowel"),
+        ("y=", "028F", "near-close near-front rounded vowel"),
     ]),
     ("superscripts", [
         ("e=^", "1D4A", "mid central vowel release"),
@@ -190,7 +192,7 @@ TABLE = [
         ("#04", "02E9 02E5", "rising contour"),
         ("#40", "02E5 02E9", "falling contour"),
         ("#24", "02E7 02E5", "high rising contour"),
-        ("#12", "02E9 02E7", "low rising contour"),
+        ("#12", "02E8 02E7", "low rising contour"),
         ("#141", "02E8 02E5 02E8", "rising-falling contour"),
     ]),
 ]

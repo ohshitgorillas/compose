@@ -87,7 +87,7 @@
 "[U=": "ʉ"  # close central rounded vowel
 "[u<": "ʊ"  # near-close near-back rounded vowel
 "[u>": "ʌ"  # open-mid back unrounded vowel
-"[Y=": "ʏ"  # near-close near-front rounded vowel
+"[y=": "ʏ"  # near-close near-front rounded vowel
 # superscripts
 "[^e=": "ᵊ"  # mid central vowel release
 "[^g=": "ˠ"  # velarized
@@ -160,5 +160,5 @@
 "[#04": "˩˥"  # rising contour
 "[#40": "˥˩"  # falling contour
 "[#24": "˧˥"  # high rising contour
-"[#12": "˩˧"  # low rising contour
+"[#12": "˨˧"  # low rising contour
 "[#141": "˨˥˨"  # rising-falling contour

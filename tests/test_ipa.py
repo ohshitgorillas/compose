@@ -15,6 +15,8 @@ PINS = {
     "[e=": "ə", "[s=": "ʃ", "[z=": "ʒ", "[n>": "ŋ", "[t=": "θ", "[d=": "ð", "[i=": "ɪ", "[u<": "ʊ",
     "[e<": "ɛ", "[o<": "ɔ", "[u>": "ʌ", "[a<": "æ", "[a=": "ɑ", "[r=": "ɹ", "[r>": "ɾ", "[?=": "ʔ",
     "[y<": "ɥ", "[h=": "ɥ", "[l~~": "ɫ",
+    # From the keyboard source, where SIL's help tables disagree: `y=`, and `#12` as tones 1 then 2.
+    "[y=": "ʏ", "[#12": "˨˧", "[#1.": "˨", "[#2.": "˧",
     # A superscript is `^` first.
     "[^h": "ʰ", "[^e=": "ᵊ", "[^?<": "ˤ",
     # A sequence another one starts with ends in `.`; the longest of a family does not.
