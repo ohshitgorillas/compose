@@ -156,6 +156,10 @@ def owner_expected():
     del expected["delete"]
     assert "del" not in expected
     expected["del"] = "\u2326"
+    # Halves and quarters added after v1.0.
+    halves = {"12": "\u00bd", "14": "\u00bc", "34": "\u00be"}
+    assert halves.keys().isdisjoint(expected)
+    expected.update(halves)
     return expected
 
 
