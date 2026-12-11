@@ -175,6 +175,16 @@ def owner_expected():
     }
     assert math.keys().isdisjoint(expected)
     expected.update(math)
+    # Deuterium, uranium, argon and lead added after v1.0. Superscripts by code point:
+    # 0 U+2070, 2 U+00B2, 3 U+00B3, 4-8 U+2074-U+2078.
+    more_isotopes = {
+        "2h": "\u00b2H", "8u": "\u00b2\u00b3\u2078U", "5u": "\u00b2\u00b3\u2075U",
+        "40a": "\u2074\u2070Ar",
+        "4p": "\u00b2\u2070\u2074Pb", "5p": "\u00b2\u2070\u2075Pb", "6p": "\u00b2\u2070\u2076Pb",
+        "7p": "\u00b2\u2070\u2077Pb", "8p": "\u00b2\u2070\u2078Pb",
+    }
+    assert more_isotopes.keys().isdisjoint(expected)
+    expected.update(more_isotopes)
     return expected
 
 

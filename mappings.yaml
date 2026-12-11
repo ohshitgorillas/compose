@@ -86,6 +86,15 @@ perp: ⊥   # perpendicular
 # isotopes
 "3h": "³He"   # HELIUM-3
 "4h": "⁴He"   # HELIUM-4
+"2h": "²H"   # DEUTERIUM
+"8u": "²³⁸U"   # URANIUM-238
+"5u": "²³⁵U"   # URANIUM-235
+"40a": "⁴⁰Ar"   # ARGON-40
+"4p": "²⁰⁴Pb"   # LEAD-204
+"5p": "²⁰⁵Pb"   # LEAD-205
+"6p": "²⁰⁶Pb"   # LEAD-206
+"7p": "²⁰⁷Pb"   # LEAD-207
+"8p": "²⁰⁸Pb"   # LEAD-208
 
 
 # greek
