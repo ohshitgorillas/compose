@@ -21,6 +21,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ Greek as `*` then a letter, keeping names only for the hard-to-remember letters - v1.0
 - ✓ Accented letters for Spanish, German and French, generated from Unicode data - v1.0
 - ✓ Pinyin tone letters, with `v` as the caron lead and `v` standing for ü - v1.0
+- ✓ å Å ø Ø (`oa` `oA` `/o` `/O`) and ã Ã (`~a` `~A`), added on the owner's request after the v1.0 close - task
 
 ### Active
 
@@ -40,7 +41,7 @@ No cycle open.
 ### Out of Scope
 
 - Importing a whole XCompose table - thousands of unused entries that would collide with the owner's names; the owner wants only what they use
-- Languages beyond Spanish, German, French and pinyin - not typed by the owner
+- Languages beyond Spanish, German, French and pinyin - not typed by the owner, except the single letters å ø ã the owner asked for after v1.0
 - Compose in apps outside the Cocoa text system (JetBrains editors, Qt apps) - a `DefaultKeyBinding.dict` limit; would need a different mechanism (QMK- or Karabiner-side), deferred to v2
 
 ## Context
