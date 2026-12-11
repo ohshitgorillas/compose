@@ -11,7 +11,7 @@ cmd: ⌘
 opt: ⌥
 esc: ⎋
 bksp: ⌫
-delete: ⌦
+del: ⌦
 pgup: ⇞
 pgdn: ⇟
 home: ⇤

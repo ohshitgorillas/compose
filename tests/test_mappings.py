@@ -152,6 +152,10 @@ def owner_expected():
     money = {"|c": "\u00a2", "-L": "\u00a3", "=E": "\u20ac", "=Y": "\u00a5"}
     assert money.keys().isdisjoint(expected)
     expected.update(money)
+    # The forward-delete key is `del` after v1.0, replacing `delete`.
+    del expected["delete"]
+    assert "del" not in expected
+    expected["del"] = "\u2326"
     return expected
 
 
