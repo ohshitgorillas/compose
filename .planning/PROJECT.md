@@ -26,6 +26,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ Money puts the symbol first, `|c` ¢ `-L` £ `=E` € `=Y` ¥, replacing `c|` `L-` `E=` `Y=`, on the owner's request after the v1.0 close - task
 - ✓ The letter-first `n~` and `N~` removed, so ñ and Ñ are only `~n` and `~N`, on the owner's request after the v1.0 close - task
 - ✓ `del` gives ⌦, replacing `delete`, on the owner's request after the v1.0 close - task
+- ✓ Halves and quarters, `12` ½ `14` ¼ `34` ¾, on the owner's request after the v1.0 close - task
 
 ### Active
 
