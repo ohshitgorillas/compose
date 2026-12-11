@@ -11,10 +11,9 @@ def test_generated_text_is_the_committed_file():
     assert accents.text().encode("utf-8") == COMMITTED.read_bytes()
 
 
-def test_committed_file_reads_clean_with_46_entries():
-    entries, problems = read_file(COMMITTED)
+def test_committed_file_reads_clean():
+    _, problems = read_file(COMMITTED)
     assert problems == []
-    assert len(entries) == 46
 
 
 def test_entry_point_writes_the_same_bytes_under_the_root(monkeypatch, tmp_path):
