@@ -6,12 +6,13 @@ from pathlib import Path
 from compose_build import ipa
 
 DOCS = Path(__file__).parent.parent / "docs"
-SHOWN = re.compile(r'<kbd[^>]* data-seq="([^"]*)" data-out="([^"]*)">([^<]*)</kbd>')
+SHOWN = re.compile(r'<kbd[^>]* data-seq="([^"]*)" data-out="([^"]*)">(.*?)</kbd>')
+SPACER = re.compile(r"</?i>")  # the sheet sets repeated `_` and `~` apart so they can be counted
 
 
 def test_ipa_sheet_shows_every_sequence_whole_with_its_symbol():
     shown = [
-        tuple(html.unescape(part) for part in found)
+        tuple(html.unescape(SPACER.sub("", part)) for part in found)
         for found in SHOWN.findall((DOCS / "ipa.html").read_text(encoding="utf-8"))
     ]
     expected = {seq: value for _, rows in ipa.sequences() for seq, value, _ in rows}
