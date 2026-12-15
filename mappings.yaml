@@ -1,22 +1,22 @@
 # emoji
 
 # keyboard
-up: ↑
-dn: ↓
-->: →
-<-: ←
-shift: ⇧
-caps: ⇪
-cmd: ⌘
-opt: ⌥
-esc: ⎋
-bksp: ⌫
-del: ⌦
-pgup: ⇞
-pgdn: ⇟
-home: ⇤
-end: ⇥
-ctrl: ⌃
+up: ↑  # UP ARROW
+dn: ↓  # DOWN ARROW
+->: →  # RIGHT ARROW
+<-: ←  # LEFT ARROW
+shift: ⇧  # SHIFT
+caps: ⇪   # CAPS LOCK
+cmd: ⌘    # COMMAND
+opt: ⌥    # OPTION
+esc: ⎋    # ESCAPE
+bksp: ⌫   # BACKSPACE
+del: ⌦    # DELETE
+pgup: ⇞   # PAGE UP
+pgdn: ⇟   # PAGE DOWN
+home: ⇤   # HOME
+end: ⇥    # END
+ctrl: ⌃   # CONTROL
 
 # punctuation
 -n: –     # EN DASH
