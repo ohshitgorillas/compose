@@ -32,6 +32,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ More isotopes, `2h` ²H `8u` ²³⁸U `5u` ²³⁵U `40a` ⁴⁰Ar and `4p`-`8p` ²⁰⁴Pb-²⁰⁸Pb, on the owner's request after the v1.0 close - task
 - ✓ Thorium isotopes, `0t` ²³⁰Th `2t` ²³²Th, on the owner's request after the v1.0 close - task
 - ✓ IPA as `[` then the keystrokes of SIL's IPA keyboard, `[e=` ə `[s=` ʃ `[n>` ŋ, 154 sequences in the generated `ipa.yaml`; a superscript is `^` first (`[^h` ʰ) and a sequence another one starts with ends in `.` (`[}.` ˈ), on the owner's request after the v1.0 close - task
+- ✓ Two printed cheat sheets in `docs/`, both tracked: `cheatsheet.html`, one page for everything but IPA, and `ipa.html`, five pages that teach IPA again from the IPA chart and the Handbook and print every `ipa.yaml` sequence whole from `§`; a test holds the IPA sheet to the mapping, on the owner's request after the v1.0 close - task
 
 ### Active
 
