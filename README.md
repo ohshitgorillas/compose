@@ -12,15 +12,17 @@ A Compose key for macOS. Press `§`, type a short sequence, and a symbol, accent
 | `§+-` | ± | | `§[e=` | ə |
 | `§inf` | ∞ | | `§lol` | 😂 |
 
+To print `§` itself, type `§` twice.
+
 The sequences live in plain YAML files. A small Python build turns them into `~/Library/KeyBindings/DefaultKeyBinding.dict`, the key-binding file macOS reads on its own, so nothing runs in the background.
 
 ## What you need
 
-- macOS.
-- Python 3.12 or later.
-- A key that types `§`.
+- macOS
+- Python 3.12 or later
+- A key that types `§`
 
-I remap the non-US backslash key, `KC_NUBS` in QMK, to `§` using [Karabiner-Elements](https://karabiner-elements.pqrs.org/). It's triggered differently depending on the [keyboard I'm using](https://github.com/ohshitgorillas/qmk_userspace), but mostly by double-tapping the Fn key.
+I remap the non-US backslash key, aka `KC_NUBS` in QMK, to `§` using [Karabiner-Elements](https://karabiner-elements.pqrs.org/). It's triggered differently depending on the [keyboard I'm using](https://github.com/ohshitgorillas/qmk_userspace), but mostly by double-tapping the Fn key.
 
 ## Install
 
@@ -54,10 +56,10 @@ The output goes to `build/DefaultKeyBinding.dict`, or to the path you give with 
 
 ## The sequences
 
-Two printable cheat sheets list everything. Download them and open them in a browser, since GitHub shows HTML files as source:
+Two printable cheat sheets list everything except emojis:
 
-- [`docs/cheatsheet.html`](docs/cheatsheet.html): one page with everything except IPA.
-- [`docs/ipa.html`](docs/ipa.html): five pages for the International Phonetic Alphabet.
+- [`docs/cheatsheet.html`](docs/cheatsheet.html): one page with everything except IPA and emojis.
+- [`docs/ipa.html`](docs/ipa.html): five pages for the International Phonetic Alphabet, including instructions and examples.
 
 In short:
 
@@ -118,12 +120,3 @@ The build also escapes the characters `^ ~ $ @ #` and `\` in a sequence. macOS r
 - It works in apps that use the Cocoa text system, which is most Mac apps. JetBrains editors, Qt apps and others that handle keys themselves ignore the dict.
 - Apps read the dict when they start, so a change shows only after you quit and reopen them.
 - The Compose key is `§`. To use another, change `ROOT_KEY` in `src/compose_build/emit.py`.
-
-## Tests
-
-```sh
-python -m pip install -e '.[test]'
-pytest
-```
-
-The suite runs only on macOS and needs the Xcode command line tools. It checks dicts with `plutil`, and one test compiles a small Swift program with `swiftc` that types sequences against a scratch dict. Your live dict is never touched.
