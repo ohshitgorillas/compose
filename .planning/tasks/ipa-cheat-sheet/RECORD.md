@@ -12,9 +12,11 @@
 | 1 | 75c6ddadbec15c608ca1b1f2cb0d3d5876148f92 | docs: IPA cheat sheet that teaches the alphabet and prints every sequence whole |
 | 1 | 03969b72489bad10b3145224d3787dcce3a10e38 | docs: record the two cheat sheets |
 | 1 | 1ccc34890aecf1731232b78b0fd18e7a27231b55 | docs: task plan ipa-cheat-sheet |
+| 1 | 73c754ed7f5b17444d8402f672a36712c0ec7869 | docs: task record ipa-cheat-sheet |
+| 1 | ba898ee81a6edb9b81e6d56b42d10e8666f89e09 | docs: IPA sheet keys that can be counted on paper, and sourced wording |
 
 ## Files
 
 ### Task 1: ipa-cheat-sheet
 
-- **Files:** .planning/PROJECT.md, .planning/tasks/ipa-cheat-sheet/PLAN.md, docs/cheatsheet.html, docs/ipa.html, tests/test_cheatsheet.py
+- **Files:** .planning/PROJECT.md, .planning/tasks/ipa-cheat-sheet/PLAN.md, .planning/tasks/ipa-cheat-sheet/RECORD.md, docs/cheatsheet.html, docs/ipa.html, tests/test_cheatsheet.py
