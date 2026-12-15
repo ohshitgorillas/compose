@@ -111,16 +111,16 @@ RETIRED_GREEK_NAMES = {
     "alpha", "beta", "gamma", "Gamma", "delta", "Delta", "epsilon", "zeta",
     "iota", "kappa", "lambda", "Lambda", "mu", "nu", "pi", "Pi", "rho",
     "sigma", "Sigma", "tau", "phi", "Phi", "chi",
-    "theta", "Theta",  # retired after v1.0 so `th` can give thorn; θ is `*h`
+    "theta", "Theta",  # retired after v1.0 so `th` can give thorn; θ is `;h`
 }
 
 
 def greek_by_lead():
-    """`*` plus each lead: U+03B1-U+03C9 less final sigma, U+0391-U+03A9 less U+03A2."""
+    """`;` plus each lead: U+03B1-U+03C9 less final sigma, U+0391-U+03A9 less U+03A2."""
     lower = [chr(c) for c in range(0x3B1, 0x3CA) if c != 0x3C2]
     upper = [chr(c) for c in range(0x391, 0x3AA) if c != 0x3A2]
-    entries = {"*" + k: v for k, v in zip(GREEK_LEADS, lower)}
-    entries.update({"*" + k.upper(): v for k, v in zip(GREEK_LEADS, upper)})
+    entries = {";" + k: v for k, v in zip(GREEK_LEADS, lower)}
+    entries.update({";" + k.upper(): v for k, v in zip(GREEK_LEADS, upper)})
     return entries
 
 
@@ -195,9 +195,9 @@ def owner_expected():
 def test_built_dict_is_the_baseline_less_what_left(built):
     seqs = sequences(built)
     assert seqs == owner_expected()
-    assert {k: seqs[k] for k in ("*y", "*h", "*c", "*q", "*w", "*W", "*S", "sum")} == {
-        "*y": "\u03b7", "*h": "\u03b8", "*c": "\u03be", "*q": "\u03c8",
-        "*w": "\u03c9", "*W": "\u03a9", "*S": "\u03a3", "sum": "\u2211",
+    assert {k: seqs[k] for k in (";y", ";h", ";c", ";q", ";w", ";W", ";S", "sum")} == {
+        ";y": "\u03b7", ";h": "\u03b8", ";c": "\u03be", ";q": "\u03c8",
+        ";w": "\u03c9", ";W": "\u03a9", ";S": "\u03a3", "sum": "\u2211",
     }
 
 

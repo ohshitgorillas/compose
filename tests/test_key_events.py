@@ -14,16 +14,23 @@ ROOT = Path(__file__).parent.parent
 MAPPINGS = ROOT / "mappings.yaml"
 ACCENTS = ROOT / "accents.yaml"
 PINYIN = ROOT / "pinyin.yaml"
+IPA = ROOT / "ipa.yaml"
 
 # Unshifted, none of the escaped characters, and prefix-free against every real sequence.
 SENTINEL = ("qz", "sentinel-5")
 
 EXPECTED = {
     "'e": "é", '"U': "Ü", ",c": "ç", "^o": "ô", "~n": "ñ", "`a": "à", "^O": "Ô", "~N": "Ñ",
-    "??": "¿", "!!": "¡", "^2": "²", "~=": "≈", "=~": "≈", "*l": "λ",
+    "??": "¿", "!!": "¡", "^2": "²", "~=": "≈", "=~": "≈", ";l": "λ",
     # Pinyin (phase 6 D-06); `va`, `vi` and `vv` are roadmap SC3's nǐ hǎo and lǚ.
     "_a": "ā", "va": "ǎ", "vE": "Ě", "vi": "ǐ", "vv": "ǚ", "vV": "Ǚ", "_V": "Ǖ", "'v": "ǘ",
     "`v": "ǜ", "`V": "Ǜ", "`i": "ì", "`o": "ò", "_<": "≤",
+    # IPA behind `[`: the escaped `@ # $ ^ ~`, the other shifted marks, and the `.` terminator.
+    "[e=": "ə", "[n>": "ŋ", "[?=": "ʔ", "[!.": "ǃ", "[l~~": "ɫ", "[^h": "ʰ", "[^e=": "ᵊ",
+    "[@.": "\u030a", "[@&": "\u035c", "[#4.": "˥", "[#40": "˥˩", "[#&": "\u0361",
+    "[$.": "\u0329", "[$$$": "\u0330", "[%%%": "\u0324", "[{{{{": "\u033c", "[*.": "\u0308",
+    "[+.": "\u031f", "[____": "\u031c", "[~": "\u0303", "[}.": "ˈ", "[}}": "ˌ", "[:.": "ː",
+    "[[[[": "˞", "[]].": "ʼ", "[]]]": "\u031a",
 }
 
 
@@ -41,7 +48,7 @@ def test_leads_fire_when_typed(run, write_yaml, key_probe, tmp_path):
     sentinel = write_yaml("sentinel.yaml", f"{seq}: {value}\n")
     home = tmp_path / "home"
     out = home / "Library" / "KeyBindings" / "DefaultKeyBinding.dict"
-    code, _, err = run(MAPPINGS, ACCENTS, PINYIN, sentinel, "-o", out)
+    code, _, err = run(MAPPINGS, ACCENTS, PINYIN, IPA, sentinel, "-o", out)
     assert code == 0
     # Superseded by design, not a regression: the empty-stderr pin of phase 5 is now the 16
     # merge notes of the letters pinyin.yaml shares with accents.yaml (phase 6 D-01, D-06).
