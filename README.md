@@ -18,7 +18,9 @@ The sequences live in plain YAML files. A small Python build turns them into `~/
 
 - macOS.
 - Python 3.12 or later.
-- A key that types `§`. An ISO Mac keyboard has one. On a QMK keyboard, `KC_NUBS` sends it.
+- A key that types `§`.
+
+I remap the non-US backslash key, `KC_NUBS` in QMK, to `§` using [Karabiner-Elements](https://karabiner-elements.pqrs.org/). It's triggered differently depending on the [keyboard I'm using](https://github.com/ohshitgorillas/qmk_userspace), but mostly by double-tapping the Fn key.
 
 ## Install
 
