@@ -14,6 +14,8 @@
 | 1 | 1ccc34890aecf1731232b78b0fd18e7a27231b55 | docs: task plan ipa-cheat-sheet |
 | 1 | 73c754ed7f5b17444d8402f672a36712c0ec7869 | docs: task record ipa-cheat-sheet |
 | 1 | ba898ee81a6edb9b81e6d56b42d10e8666f89e09 | docs: IPA sheet keys that can be counted on paper, and sourced wording |
+| 1 | 370e212f2aef680059a97679e1febf7182615fe1 | docs: task record ipa-cheat-sheet, follow-up |
+| 1 | ce96c1ffd828b58bb1dc82512307806edbb07d73 | docs: well-known example words and mark meanings on the IPA sheet |
 
 ## Files
 
