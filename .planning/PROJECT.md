@@ -34,6 +34,7 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ IPA as `[` then the keystrokes of SIL's IPA keyboard, `[e=` ə `[s=` ʃ `[n>` ŋ, 154 sequences in the generated `ipa.yaml`; a superscript is `^` first (`[^h` ʰ) and a sequence another one starts with ends in `.` (`[}.` ˈ), on the owner's request after the v1.0 close - task
 - ✓ Two printed cheat sheets in `docs/`, both tracked: `cheatsheet.html`, one page for everything but IPA, and `ipa.html`, five pages that teach IPA again from the IPA chart and the Handbook and print every `ipa.yaml` sequence whole from `§`; a test holds the IPA sheet to the mapping, on the owner's request after the v1.0 close - task
 - ✓ 🙏 is `ty`, replacing `wai`, and ten emoji are back from the attic: `mushroom` 🍄 `chili` 🌶 `sunflower` 🌻 `rainbow` 🌈 `wine` 🍷 `beer` 🍺 under their old names, 🐝 as `bee` then space, and 🤫 🐙 🍊 renamed `shh` `kraken` `oj` (`ssh` `octo` `orange` clash with ß © ®); `sun` `rain` `win` stay in `attic.yaml`, on the owner's request after the v1.0 close - task
+- ✓ A third printed cheat sheet, `docs/emoji.html`, one page for the emoji, generated from the emoji section of `mappings.yaml` by `python -m compose_build.emoji`, with a trailing space printed as `␣`; a test holds the tracked sheet to the mapping, on the owner's request after the v1.0 close - task
 
 ### Active
 

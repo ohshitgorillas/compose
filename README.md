@@ -56,10 +56,11 @@ The output goes to `build/DefaultKeyBinding.dict`, or to the path you give with 
 
 ## The sequences
 
-Two printable cheat sheets list everything except emojis:
+Three printable cheat sheets list everything:
 
 - [`docs/cheatsheet.html`](docs/cheatsheet.html): one page with everything except IPA and emojis.
 - [`docs/ipa.html`](docs/ipa.html): five pages for the International Phonetic Alphabet, including instructions and examples.
+- [`docs/emoji.html`](docs/emoji.html): one page with the emojis. It is generated from `mappings.yaml`, so run `python -m compose_build.emoji` after you change an emoji.
 
 In short:
 
