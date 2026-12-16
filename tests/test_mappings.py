@@ -13,11 +13,6 @@ ACCENTS = ROOT / "accents.yaml"
 PINYIN = ROOT / "pinyin.yaml"
 BASELINE = Path(__file__).parent / "fixtures" / "mappings-27ab56b.yaml"
 
-ATTIC_KEYS = {
-    "bee", "beer", "rain", "rainbow", "sun", "sunflower", "win", "wine",
-    "ssh", "octo", "orange", "mushroom", "chili",
-}
-
 
 @pytest.fixture
 def built(run, tmp_path):
@@ -59,13 +54,15 @@ def test_owner_file_builds_clean(built):
     assert plutil_lint(built).returncode == 0
 
 
-def test_attic_holds_the_baseline_entries():
+def test_attic_holds_only_unloaded_baseline_entries():
+    """The owner moves lines between the attic and mappings.yaml at will, so no key is named here:
+    an attic line is a 27ab56b entry as it was, and is not also live."""
     entries, problems = read_file(ATTIC)
     assert problems == []
     baseline, _ = read_file(BASELINE)
-    expected = sorted((e.seq, e.value) for e in baseline if e.seq in ATTIC_KEYS)
-    assert len(expected) == 13
-    assert sorted((e.seq, e.value) for e in entries) == expected
+    assert {(e.seq, e.value) for e in entries} <= {(e.seq, e.value) for e in baseline}
+    live, _ = read_file(MAPPINGS)
+    assert {e.seq for e in entries}.isdisjoint(e.seq for e in live)
 
 
 @pytest.mark.parametrize("path", [MAPPINGS, ATTIC], ids=lambda p: p.name)

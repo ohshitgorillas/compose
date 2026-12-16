@@ -207,6 +207,7 @@ lol: 😂
 rofl: 🤣
 B): 😎
 sob: 😭
+shh: 🤫
 # symbols
 world: 🌏
 globe: 🌐
@@ -219,6 +220,7 @@ splash: 💦
 /-/: ⚡
 fire: 🔥
 moon: 🌕
+rainbow: 🌈
 medal: 🏅
 bball: 🏀
 game: 🎮
@@ -230,7 +232,7 @@ pointup: 👆
 pointdn: 👇
 "+ ": 👍
 "- ": 👎
-wai: 🙏
+ty: 🙏
 shake: 🤝
 horns: 🤟
 callme: 🤙
@@ -250,20 +252,28 @@ shrimp: 🦐
 lobster: 🦞
 crab: 🦀
 squid: 🦑
+kraken: 🐙
+"bee ": 🐝
 # plants 
 rose: 🌹
 bouquet: 💐
 tree: 🌳
 gtree: 🌲
 cactus: 🌵
+sunflower: 🌻
+mushroom: 🍄
+chili: 🌶
 peach: 🍑
 apple: 🍎
 banana: 🍌
+oj: 🍊
 eggplant: 🍆
 "egg ": 🥚
 # food
 cake: 🎂
 cheers: 🍻
+beer: 🍺
+wine: 🍷
 whiskey: 🥃
 mate: 🧉
 clink: 🥂

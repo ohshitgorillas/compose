@@ -56,10 +56,11 @@ The output goes to `build/DefaultKeyBinding.dict`, or to the path you give with 
 
 ## The sequences
 
-Two printable cheat sheets list everything except emojis:
+Three printable cheat sheets list everything:
 
 - [`docs/cheatsheet.html`](docs/cheatsheet.html): one page with everything except IPA and emojis.
 - [`docs/ipa.html`](docs/ipa.html): five pages for the International Phonetic Alphabet, including instructions and examples.
+- [`docs/emoji.html`](docs/emoji.html): one page with the emojis. It is generated from `mappings.yaml`, so run `python -m compose_build.emoji` after you change an emoji.
 
 In short:
 
@@ -103,7 +104,7 @@ The files are layers. The first file on the command line is yours and wins every
 
 Don't edit the three generated files by hand. Change the table in the generator under `src/compose_build/` and run its command again. Leave a layer off the command line if you don't want it.
 
-`attic.yaml` holds emoji that clashed with another sequence. No build loads it. Copy a line back into `mappings.yaml` to restore one.
+`attic.yaml` holds emoji whose names clash with another sequence. No build loads it. To restore one, copy its line into `mappings.yaml` under a name that does not clash, such as `"sun "` (sun, then space) beside `sunflower`.
 
 ## Why the build is strict
 

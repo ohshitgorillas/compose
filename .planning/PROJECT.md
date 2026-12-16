@@ -33,6 +33,8 @@ Every sequence in the owner's files is typable: nothing is silently hidden behin
 - ✓ Thorium isotopes, `0t` ²³⁰Th `2t` ²³²Th, on the owner's request after the v1.0 close - task
 - ✓ IPA as `[` then the keystrokes of SIL's IPA keyboard, `[e=` ə `[s=` ʃ `[n>` ŋ, 154 sequences in the generated `ipa.yaml`; a superscript is `^` first (`[^h` ʰ) and a sequence another one starts with ends in `.` (`[}.` ˈ), on the owner's request after the v1.0 close - task
 - ✓ Two printed cheat sheets in `docs/`, both tracked: `cheatsheet.html`, one page for everything but IPA, and `ipa.html`, five pages that teach IPA again from the IPA chart and the Handbook and print every `ipa.yaml` sequence whole from `§`; a test holds the IPA sheet to the mapping, on the owner's request after the v1.0 close - task
+- ✓ 🙏 is `ty`, replacing `wai`, and ten emoji are back from the attic: `mushroom` 🍄 `chili` 🌶 `sunflower` 🌻 `rainbow` 🌈 `wine` 🍷 `beer` 🍺 under their old names, 🐝 as `bee` then space, and 🤫 🐙 🍊 renamed `shh` `kraken` `oj` (`ssh` `octo` `orange` clash with ß © ®); `sun` `rain` `win` stay in `attic.yaml`, on the owner's request after the v1.0 close - task
+- ✓ A third printed cheat sheet, `docs/emoji.html`, one page for the emoji, generated from the emoji section of `mappings.yaml` by `python -m compose_build.emoji`, with a trailing space printed as `␣`; a test holds the tracked sheet to the mapping, on the owner's request after the v1.0 close - task
 
 ### Active
 
@@ -60,7 +62,7 @@ No cycle open.
 - **Layout:**
   - The owner's file is `mappings.yaml`. It is the top layer.
   - The generated lower layers are `accents.yaml`, `pinyin.yaml` and `ipa.yaml`.
-  - `attic.yaml` holds the moved emoji. The build does not load it.
+  - `attic.yaml` holds the moved emoji that have not been restored. The build does not load it.
   - The `compose_build` package lives in `src/compose_build/`: `python -m compose_build mappings.yaml accents.yaml pinyin.yaml ipa.yaml` builds the dict, and `.install` and `.restore` put it live or take it back.
   - Tests live in `tests/`. They include an AppKit key-event probe that types sequences against a scratch dict.
   - `compose/` is the old gen-compose venv. The build no longer uses it.
@@ -85,7 +87,7 @@ No cycle open.
 | Accents use a mark lead then the letter (`'e` é, `` `e `` è, `"u` ü, `,c` ç, `^o` ô, `~n` ñ, `_a` ā) | None of the owner's names start with `'` `` ` `` `,` `"`, so accents cannot collide with words | ✓ good - shipped v1.0 (`^` and `~` need the key escape above) |
 | `v` is the caron lead, and `v` stands for ü in pinyin (`§va` ǎ, `§vv` ǚ) | A caron looks like a small v; pinyin typists already write ü as v (owner's decision, 2026-12-06) | ✓ good - shipped v1.0 |
 | Greek is `*` then a letter (RFC 1345 letters); only `eta`, `xi`, `psi`, `omega` and their capitals keep names (`theta` and `Theta` were dropped after v1.0 so `th` and `TH` give þ and Þ; θ is `*h`); `Sigma` becomes `sum` (∑) | Spelled-out names caused most collisions (mu/mushroom, up/upsilon, chi/chili); names stay where the letter is hard to recall (owner's decision, 2026-12-06) | ✓ good - shipped v1.0 |
-| The 13 emoji that clash with another sequence move to an unloaded attic file; the other 76 stay | Owner's decision (2026-12-07), replacing the earlier cut to `lol`, `rofl` and `sob`; the attic keeps the moved ones restorable | ✓ good - shipped v1.0 |
+| The 13 emoji that clash with another sequence move to an unloaded attic file; the other 76 stay | Owner's decision (2026-12-07), replacing the earlier cut to `lol`, `rofl` and `sob`; the attic keeps the moved ones restorable | ✓ good - shipped v1.0; ten restored on the owner's decision (2026-12-15), three of them renamed, leaving `sun` `rain` `win` in the attic |
 
 ---
 *Last updated: 2026-12-10 after /cad-milestone v1.0 (close only)*
