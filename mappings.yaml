@@ -79,7 +79,7 @@ sum: ∑
 int: ∫   # integral
 part: ∂   # partial derivative
 prop: ∝   # proportional to
-inc: ∆   # increment (change in); Greek capital delta is ;D
+diff: ∆   # difference (change in)
 elem: ∈   # element of
 perp: ⊥   # perpendicular
 
@@ -205,7 +205,7 @@ tm: ™
 ":<": 😤
 lol: 😂
 rofl: 🤣
-0-0: 😎
+B): 😎
 sob: 😭
 # symbols
 world: 🌏
