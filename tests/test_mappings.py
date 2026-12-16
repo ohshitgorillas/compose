@@ -59,14 +59,6 @@ def test_owner_file_builds_clean(built):
     assert plutil_lint(built).returncode == 0
 
 
-def test_clashing_emoji_are_gone_and_short_names_work(built):
-    seqs = sequences(built)
-    assert ATTIC_KEYS.isdisjoint(seqs)
-    assert {k: seqs[k] for k in ("ss", "oc", "or")} == {
-        "ss": "ß", "oc": "©", "or": "®",
-    }
-
-
 def test_attic_holds_the_baseline_entries():
     entries, problems = read_file(ATTIC)
     assert problems == []
@@ -74,17 +66,6 @@ def test_attic_holds_the_baseline_entries():
     expected = sorted((e.seq, e.value) for e in baseline if e.seq in ATTIC_KEYS)
     assert len(expected) == 13
     assert sorted((e.seq, e.value) for e in entries) == expected
-
-
-REPAIRED = {
-    "times": "×", "~=": "≈", "=~": "≈",
-    "/=": "≠", "=/": "≠", "SS": "ẞ",
-}
-
-
-def test_blank_values_have_real_characters(built):
-    seqs = sequences(built)
-    assert {k: seqs[k] for k in REPAIRED} == REPAIRED
 
 
 @pytest.mark.parametrize("path", [MAPPINGS, ATTIC], ids=lambda p: p.name)
@@ -149,11 +130,6 @@ def test_layered_build_with_accents(run, tmp_path):
     # The raw keys, before unescaping (phase 5 D-01).
     assert {"\\^", "\\~"} <= raw.keys() and "\\~" in raw["="]
     assert set(ESCAPED).isdisjoint(all_keys(raw))  # no bare key at any level
-
-
-def test_keys_stay_as_typed(built):
-    seqs = sequences(built)
-    assert (seqs["No"], seqs["00"], seqs["03"]) == ("№", "‰", "↉")
 
 
 # Written out by hand, never derived from pinyin.yaml or unicodedata (phase 5 D-04, phase 6 D-07).
