@@ -1,22 +1,22 @@
 # emoji
 
 # keyboard
-up: ↑
-dn: ↓
-->: →
-<-: ←
-shift: ⇧
-caps: ⇪
-cmd: ⌘
-opt: ⌥
-esc: ⎋
-bksp: ⌫
-del: ⌦
-pgup: ⇞
-pgdn: ⇟
-home: ⇤
-end: ⇥
-ctrl: ⌃
+up: ↑  # UP ARROW
+dn: ↓  # DOWN ARROW
+->: →  # RIGHT ARROW
+<-: ←  # LEFT ARROW
+shift: ⇧  # SHIFT
+caps: ⇪   # CAPS LOCK
+cmd: ⌘    # COMMAND
+opt: ⌥    # OPTION
+esc: ⎋    # ESCAPE
+bksp: ⌫   # BACKSPACE
+del: ⌦    # DELETE
+pgup: ⇞   # PAGE UP
+pgdn: ⇟   # PAGE DOWN
+home: ⇤   # HOME
+end: ⇥    # END
+ctrl: ⌃   # CONTROL
 
 # punctuation
 -n: –     # EN DASH
@@ -79,7 +79,7 @@ sum: ∑
 int: ∫   # integral
 part: ∂   # partial derivative
 prop: ∝   # proportional to
-inc: ∆   # increment (change in); Greek capital delta is ;D
+diff: ∆   # difference (change in)
 elem: ∈   # element of
 perp: ⊥   # perpendicular
 
@@ -205,7 +205,7 @@ tm: ™
 ":<": 😤
 lol: 😂
 rofl: 🤣
-0-0: 😎
+B): 😎
 sob: 😭
 # symbols
 world: 🌏
