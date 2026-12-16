@@ -1,4 +1,5 @@
-# Not loaded by any build. These clash with another sequence; copy a line back into mappings.yaml to restore it.
+# Not loaded by any build. Each name here starts a longer sequence in mappings.yaml (sun, sunflower),
+# so to restore one, copy its line into mappings.yaml under a name that does not, such as "sun ".
 sun: ☀
 rain: 🌧
 win: ✌

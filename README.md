@@ -104,7 +104,7 @@ The files are layers. The first file on the command line is yours and wins every
 
 Don't edit the three generated files by hand. Change the table in the generator under `src/compose_build/` and run its command again. Leave a layer off the command line if you don't want it.
 
-`attic.yaml` holds emoji that clashed with another sequence. No build loads it. Copy a line back into `mappings.yaml` to restore one.
+`attic.yaml` holds emoji whose names clash with another sequence. No build loads it. To restore one, copy its line into `mappings.yaml` under a name that does not clash, such as `"sun "` (sun, then space) beside `sunflower`.
 
 ## Why the build is strict
 
