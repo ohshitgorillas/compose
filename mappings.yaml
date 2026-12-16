@@ -26,6 +26,14 @@ ctrl: ⌃   # CONTROL
 "?!": ‽     # INTERROBANG
 "!?": ‽     # INTERROBANG
 ..: …     # ELIPSIS
+"**": •    # BULLET
+.-: ·     # MIDDLE DOT
+P!: ¶     # PILCROW
+"<'": ‘    # LEFT SINGLE QUOTATION MARK
+">'": ’    # RIGHT SINGLE QUOTATION MARK, also the apostrophe
+'<"': “    # LEFT DOUBLE QUOTATION MARK
+'>"': ”    # RIGHT DOUBLE QUOTATION MARK
+",,": „    # DOUBLE LOW-9 QUOTATION MARK
 
 # fractions
 "12": "½"  # VULGAR FRACTION ONE HALF
@@ -82,6 +90,20 @@ prop: ∝   # proportional to
 diff: ∆   # difference (change in)
 elem: ∈   # element of
 perp: ⊥   # perpendicular
+min: −    # MINUS SIGN, not a hyphen or en dash
+all: ∀    # for all
+ex: ∃     # there exists
+empty: ∅  # empty set
+not: ¬    # not
+and: ∧    # logical and
+cup: ∪    # union
+sub: ⊂    # subset of
+grad: ∇   # nabla
+prod: ∏   # product
+"!e": ∉   # not an element of
+"=>": ⇒   # implies
+"<=": ⇐   # implied by
+"<>": ↔   # left right arrow
 
 # isotopes
 "3h": "³He"   # HELIUM-3
@@ -97,6 +119,8 @@ perp: ⊥   # perpendicular
 "6p": "²⁰⁶Pb"   # LEAD-206
 "7p": "²⁰⁷Pb"   # LEAD-207
 "8p": "²⁰⁸Pb"   # LEAD-208
+"7s": "¹⁴⁷Sm"   # SAMARIUM-147
+"9a": "³⁹Ar"   # ARGON-39
 
 
 # greek
@@ -208,6 +232,8 @@ rofl: 🤣
 B): 😎
 sob: 😭
 shh: 🤫
+hmm: 🤔
+sweat: 😅
 # symbols
 world: 🌏
 globe: 🌐
@@ -224,6 +250,7 @@ rainbow: 🌈
 medal: 🏅
 bball: 🏀
 game: 🎮
+tada: 🎉
 "bell ": 🔔
 bell/: 🔕
 # body

@@ -125,6 +125,27 @@
 "vS": Š
 "vT": Ť
 "vZ": Ž
+# ogonek
+",a": ą
+",e": ę
+",A": Ą
+",E": Ę
+# dot above
+".z": ż
+".e": ė
+".Z": Ż
+".E": Ė
+# double acute
+"=o": ő
+"=u": ű
+"=O": Ő
+"=U": Ű
+# ring
+"ou": ů
+"oU": Ů
+# dotless and dotted i
+".i": ı
+".I": İ
 # inverted punctuation
 "??": ¿
 "!!": ¡

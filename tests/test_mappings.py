@@ -94,6 +94,10 @@ ACCENT_ROWS = [
     ("~", "aeinouvyAEINOUVY", "ãẽĩñõũṽỹÃẼĨÑÕŨṼỸ"),
     (",", "cstgklnrCSTGKLNR", "çşţģķļņŗÇŞŢĢĶĻŅŖ"),
     ("v", "cdglnrstzCDGLNRSTZ", "čďǧľňřšťžČĎǦĽŇŘŠŤŽ"),
+    (",", "aeAE", "ąęĄĘ"),
+    (".", "zeZE", "żėŻĖ"),
+    ("=", "ouOU", "őűŐŰ"),
+    ("o", "uU", "ůŮ"),
 ]
 
 
@@ -102,7 +106,7 @@ def accents_expected():
     for lead, bases, letters in ACCENT_ROWS:
         assert len(bases) == len(letters)
         expected.update({lead + b: l for b, l in zip(bases, letters)})
-    expected.update({"??": "\u00bf", "!!": "\u00a1"})
+    expected.update({"??": "\u00bf", "!!": "\u00a1", ".i": "\u0131", ".I": "\u0130"})
     return expected
 
 

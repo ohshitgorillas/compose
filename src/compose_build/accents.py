@@ -1,7 +1,7 @@
 """python -m compose_build.accents
 
 Write accents.yaml at the repo root, wherever the command is run from: the European accented
-letters as a mark lead then the letter, plus `??` and `!!` (phase 5 D-02, D-04). Each letter
+letters as a mark lead then the letter, plus `.i` ı, `.I` İ, `??` and `!!` (phase 5 D-02, D-04). Each letter
 is the NFC composition of its base and combining mark, so none is written here as a literal
 (D-05). A pair that does not compose to one code point refuses the run and leaves the file as it was.
 """
@@ -20,7 +20,14 @@ LEADS = [
     ("cedilla", ",", "̧", "cstgklnr"),
     # Consonants only: pinyin.yaml holds the caron vowels under the same `v` lead.
     ("caron", "v", "̌", "cdglnrstz"),
+    # Ogonek shares the cedilla's `,`: the two marks never sit on the same base letter here.
+    ("ogonek", ",", "̨", "ae"),
+    ("dot above", ".", "̇", "ze"),
+    ("double acute", "=", "̋", "ou"),
+    ("ring", "o", "̊", "u"),
 ]
+# Letters with no composition, stated by code point: i plus a dot above stays two code points.
+LETTERS = [(".i", "ı"), (".I", "İ")]
 # Punctuation with no composition, stated by code point.
 PUNCTUATION = [("??", "¿"), ("!!", "¡")]
 
@@ -53,6 +60,8 @@ def text():
     for name, lead, mark, bases in LEADS:
         lines.append(f"# {name}")
         lines += [f"{_key(lead + b)}: {compose(b, mark)}" for b in bases + bases.upper()]
+    lines.append("# dotless and dotted i")
+    lines += [f"{_key(seq)}: {value}" for seq, value in LETTERS]
     lines.append("# inverted punctuation")
     lines += [f"{_key(seq)}: {value}" for seq, value in PUNCTUATION]
     return "\n".join(lines) + "\n"
