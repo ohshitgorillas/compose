@@ -66,17 +66,17 @@ In short:
 
 | Group | How it works | Examples |
 |---|---|---|
-| Accents | The mark, then the letter | `'e` é, `` `e `` è, `^o` ô, `"u` ü, `~n` ñ, `,c` ç, `vs` š |
+| Accents | The mark, then the letter | `'e` é, `` `e `` è, `^o` ô, `"u` ü, `~n` ñ, `,c` ç, `vs` š, `,a` ą, `.z` ż, `=o` ő, `ou` ů |
 | Pinyin tones | `_` `'` `v` `` ` `` then the vowel, with `v` for ü | `_a` ā, `'a` á, `va` ǎ, `` `a `` à, `vv` ǚ |
 | Greek | `;` then a letter | `;a` α, `;D` Δ, `;p` π |
 | IPA | `[` then the keystrokes of [SIL's IPA keyboard](https://help.keyman.com/keyboard/sil_ipa) | `[e=` ə, `[s=` ʃ, `[n>` ŋ |
-| Punctuation | | `-n` –, `-m` —, `<<` «, `..` …, `??` ¿ |
-| Math | | `^2` ², `_<` ≤, `/=` ≠, `sqrt` √, `int` ∫ |
+| Punctuation | | `-n` –, `-m` —, `<<` «, `..` …, `??` ¿, `<"` “, `>'` ’, `**` • |
+| Math | | `^2` ², `_<` ≤, `/=` ≠, `sqrt` √, `int` ∫, `min` −, `=>` ⇒, `all` ∀ |
 | Fractions | Numerator, then denominator | `12` ½, `34` ¾, `23` ⅔ |
 | Money | | `\|c` ¢, `-L` £, `=E` €, `=Y` ¥ |
 | Keyboard symbols | | `cmd` ⌘, `opt` ⌥, `shift` ⇧, `bksp` ⌫ |
-| Other letters | | `ae` æ, `ss` ß, `th` þ, `/o` ø, `/l` ł |
-| Isotopes | | `4h` ⁴He, `8u` ²³⁸U, `6p` ²⁰⁶Pb |
+| Other letters | | `ae` æ, `ss` ß, `th` þ, `/o` ø, `/l` ł, `.i` ı |
+| Isotopes | | `4h` ⁴He, `8u` ²³⁸U, `6p` ²⁰⁶Pb, `7s` ¹⁴⁷Sm |
 | Emoji | | `lol` 😂, `:)` 🙂, `fire` 🔥 |
 
 The IPA layer differs from SIL's keyboard in two ways. A superscript takes `^` first (`[^h` ʰ), and a sequence that another one starts with ends in `.` (`[}.` ˈ beside `[}}` ˌ).

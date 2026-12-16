@@ -29,6 +29,11 @@ ctrl: ⌃   # CONTROL
 "**": •    # BULLET
 .-: ·     # MIDDLE DOT
 P!: ¶     # PILCROW
+"<'": ‘    # LEFT SINGLE QUOTATION MARK
+">'": ’    # RIGHT SINGLE QUOTATION MARK, also the apostrophe
+'<"': “    # LEFT DOUBLE QUOTATION MARK
+'>"': ”    # RIGHT DOUBLE QUOTATION MARK
+",,": „    # DOUBLE LOW-9 QUOTATION MARK
 
 # fractions
 "12": "½"  # VULGAR FRACTION ONE HALF
