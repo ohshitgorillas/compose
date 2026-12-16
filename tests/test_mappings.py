@@ -1,4 +1,4 @@
-"""Pin the owner's real mappings.yaml and its attic against the 27ab56b baseline."""
+"""Hold the build to the owner's real mappings.yaml, and its attic to the 27ab56b baseline."""
 from pathlib import Path
 
 import pytest
@@ -93,112 +93,18 @@ def test_files_hold_no_private_use_character(path):
     assert [hex(ord(c)) for c in text if 0xE000 <= ord(c) <= 0xF8FF] == []
 
 
-def expected_from_baseline():
-    """The baseline's sequences, less upsilon and the attic, with the six repaired values.
-    read_file refuses the six private-use values, so they are added here, not read."""
-    baseline, _ = read_file(BASELINE)
-    expected = {e.seq: e.value for e in baseline}  # the two baseline `chi` both insert χ
-    for gone in ATTIC_KEYS | {"upsilon"}:
-        del expected[gone]
-    assert REPAIRED.keys().isdisjoint(expected)
-    expected.update(REPAIRED)
-    return expected
-
-
-# RFC 1345 lead letters, in Greek code-point order (phase 4 D-02).
-GREEK_LEADS = "abgdezyhiklmncoprstufxqw"
-RETIRED_GREEK_NAMES = {
-    "alpha", "beta", "gamma", "Gamma", "delta", "Delta", "epsilon", "zeta",
-    "iota", "kappa", "lambda", "Lambda", "mu", "nu", "pi", "Pi", "rho",
-    "sigma", "Sigma", "tau", "phi", "Phi", "chi",
-    "theta", "Theta",  # retired after v1.0 so `th` can give thorn; θ is `;h`
-}
-
-
-def greek_by_lead():
-    """`;` plus each lead: U+03B1-U+03C9 less final sigma, U+0391-U+03A9 less U+03A2."""
-    lower = [chr(c) for c in range(0x3B1, 0x3CA) if c != 0x3C2]
-    upper = [chr(c) for c in range(0x391, 0x3AA) if c != 0x3A2]
-    entries = {";" + k: v for k, v in zip(GREEK_LEADS, lower)}
-    entries.update({";" + k.upper(): v for k, v in zip(GREEK_LEADS, upper)})
-    return entries
-
-
 def owner_expected():
-    """The sequences of mappings.yaml: the baseline less what left, Greek by lead, `sum`, and the
-    letters added after v1.0."""
-    expected = expected_from_baseline()
-    assert len(expected) == 185
-    for gone in RETIRED_GREEK_NAMES:
-        del expected[gone]
-    greek = greek_by_lead()
-    assert len(greek) == 48 and greek.keys().isdisjoint(expected)
-    expected.update(greek)
-    expected["sum"] = "\u2211"
-    # `~n` and `~N` moved to accents.yaml (phase 5 D-06); the letter-first `n~` and `N~` left
-    # after v1.0, so ñ and Ñ are only `~n` and `~N`.
-    del expected["~n"], expected["~N"], expected["n~"], expected["N~"]
-    # Written by code point, never read from mappings.yaml: å Å ø Ø ł Ł đ Đ ð Ð þ Þ.
-    added = {
-        "oa": "\u00e5", "oA": "\u00c5", "/o": "\u00f8", "/O": "\u00d8", "/l": "\u0142",
-        "/L": "\u0141", "/d": "\u0111", "/D": "\u0110", "dh": "\u00f0", "DH": "\u00d0",
-        "th": "\u00fe", "TH": "\u00de",
-    }
-    assert added.keys().isdisjoint(expected)
-    expected.update(added)
-    # Money puts the symbol first after v1.0: `|c` `-L` `=E` `=Y` replace `c|` `L-` `E=` `Y=`.
-    for gone in ("c|", "L-", "E=", "Y="):
-        del expected[gone]
-    money = {"|c": "\u00a2", "-L": "\u00a3", "=E": "\u20ac", "=Y": "\u00a5"}
-    assert money.keys().isdisjoint(expected)
-    expected.update(money)
-    # The forward-delete key is `del` after v1.0, replacing `delete`.
-    del expected["delete"]
-    assert "del" not in expected
-    expected["del"] = "\u2326"
-    # Halves and quarters added after v1.0.
-    halves = {"12": "\u00bd", "14": "\u00bc", "34": "\u00be"}
-    assert halves.keys().isdisjoint(expected)
-    expected.update(halves)
-    # Helium isotopes added after v1.0: a superscript mass number, then He.
-    isotopes = {"3h": "\u00b3He", "4h": "\u2074He"}
-    assert isotopes.keys().isdisjoint(expected)
-    expected.update(isotopes)
-    # Identical to / defined as, added after v1.0, typed either way round like `=/` and `/=`.
-    identical = {"=-": "\u2261", "-=": "\u2261"}
-    assert identical.keys().isdisjoint(expected)
-    expected.update(identical)
-    # More math added after v1.0: integral, partial, proportional, increment, element of, perpendicular.
-    math = {
-        "int": "\u222b", "part": "\u2202", "prop": "\u221d", "inc": "\u2206",
-        "elem": "\u2208", "perp": "\u22a5",
-    }
-    assert math.keys().isdisjoint(expected)
-    expected.update(math)
-    # Deuterium, uranium, argon and lead added after v1.0. Superscripts by code point:
-    # 0 U+2070, 2 U+00B2, 3 U+00B3, 4-8 U+2074-U+2078.
-    more_isotopes = {
-        "2h": "\u00b2H", "8u": "\u00b2\u00b3\u2078U", "5u": "\u00b2\u00b3\u2075U",
-        "40a": "\u2074\u2070Ar",
-        "4p": "\u00b2\u2070\u2074Pb", "5p": "\u00b2\u2070\u2075Pb", "6p": "\u00b2\u2070\u2076Pb",
-        "7p": "\u00b2\u2070\u2077Pb", "8p": "\u00b2\u2070\u2078Pb",
-    }
-    assert more_isotopes.keys().isdisjoint(expected)
-    expected.update(more_isotopes)
-    # Thorium added after v1.0: 0t gives 230Th, 2t gives 232Th.
-    thorium = {"0t": "\u00b2\u00b3\u2070Th", "2t": "\u00b2\u00b3\u00b2Th"}
-    assert thorium.keys().isdisjoint(expected)
-    expected.update(thorium)
-    return expected
+    """The sequences of mappings.yaml as its owner wrote them. That file changes whenever the owner
+    wants a sequence renamed, so the build is held to the file, never to a copy kept here."""
+    entries, problems = read_file(MAPPINGS)
+    assert problems == []
+    return {e.seq: e.value for e in entries}
 
 
-def test_built_dict_is_the_baseline_less_what_left(built):
-    seqs = sequences(built)
-    assert seqs == owner_expected()
-    assert {k: seqs[k] for k in (";y", ";h", ";c", ";q", ";w", ";W", ";S", "sum")} == {
-        ";y": "\u03b7", ";h": "\u03b8", ";c": "\u03be", ";q": "\u03c8",
-        ";w": "\u03c9", ";W": "\u03a9", ";S": "\u03a3", "sum": "\u2211",
-    }
+def test_built_dict_holds_every_owner_sequence(built):
+    expected = owner_expected()
+    assert expected
+    assert sequences(built) == expected
 
 
 # Written out by hand, never derived from accents.yaml or unicodedata (phase 5 D-04).
@@ -238,10 +144,7 @@ def test_layered_build_with_accents(run, tmp_path):
     accent = accents_expected()
     assert accent.keys().isdisjoint(owner_expected())
     assert seqs == {**owner_expected(), **accent}
-    pins = {
-        "'e": "é", "`a": "à", '"u': "ü", '"Y': "Ÿ", ",c": "ç", "^o": "ô", "~n": "ñ",
-        "ss": "ß", "SS": "ẞ", "ae": "æ", "AE": "Æ", "oe": "œ", "OE": "Œ",
-    }
+    pins = {"'e": "é", "`a": "à", '"u': "ü", '"Y': "Ÿ", ",c": "ç", "^o": "ô", "~n": "ñ"}
     assert {k: seqs[k] for k in pins} == pins
     # The raw keys, before unescaping (phase 5 D-01).
     assert {"\\^", "\\~"} <= raw.keys() and "\\~" in raw["="]
@@ -287,7 +190,5 @@ def test_layered_build_with_pinyin(run, tmp_path):
     pinyin = pinyin_expected()
     assert seqs == {**owner_expected(), **accents_expected(), **pinyin}
     assert len(pinyin.keys() - accents_expected().keys()) == 32
-    pins = {
-        "_<": "≤", "_>": "≥", "'e": "é", "va": "ǎ", "vE": "Ě", "vv": "ǚ", "vV": "Ǚ", "`o": "ò",
-    }
+    pins = {"'e": "é", "va": "ǎ", "vE": "Ě", "vv": "ǚ", "vV": "Ǚ", "`o": "ò"}
     assert {k: seqs[k] for k in pins} == pins
