@@ -22,6 +22,7 @@ ret: ↩   # RETURN
 enter: ⌤   # ENTER, on the numeric keypad
 space: ␣   # SPACE
 alt: ⎇   # ALT, on non-Apple keyboards
+wnd: ⊞   # WINDOWS, not win, which would block wine
 ins: ⎀   # INSERT
 clear: ⌧   # CLEAR
 num: ⇭   # NUM LOCK
