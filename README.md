@@ -74,7 +74,7 @@ In short:
 | Math | | `^2` ², `_<` ≤, `/=` ≠, `sqrt` √, `int` ∫, `min` −, `=>` ⇒, `all` ∀ |
 | Fractions | Numerator, then denominator | `12` ½, `34` ¾, `23` ⅔ |
 | Money | | `\|c` ¢, `-L` £, `=E` €, `=Y` ¥ |
-| Keyboard symbols | | `cmd` ⌘, `opt` ⌥, `shift` ⇧, `bksp` ⌫ |
+| Keyboard symbols | | `cmd` ⌘, `opt` ⌥, `shift` ⇧, `bksp` ⌫, `tab` ⇥, `ret` ↩ |
 | Other letters | | `ae` æ, `ss` ß, `th` þ, `/o` ø, `/l` ł, `.i` ı |
 | Isotopes | | `4h` ⁴He, `8u` ²³⁸U, `6p` ²⁰⁶Pb, `7s` ¹⁴⁷Sm |
 | Emoji | | `lol` 😂, `:)` 🙂, `fire` 🔥 |

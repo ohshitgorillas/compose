@@ -17,6 +17,17 @@ pgdn: ⇟   # PAGE DOWN
 home: ⇤   # HOME
 end: ⇥    # END
 ctrl: ⌃   # CONTROL
+tab: ⇥   # TAB
+ret: ↩   # RETURN
+enter: ⌤   # ENTER, on the numeric keypad
+space: ␣   # SPACE
+alt: ⎇   # ALT, on non-Apple keyboards
+ins: ⎀   # INSERT
+clear: ⌧   # CLEAR
+num: ⇭   # NUM LOCK
+eject: ⏏   # EJECT
+power: ⏻   # POWER
+kbd: ⌨   # KEYBOARD
 
 # punctuation
 -n: –     # EN DASH
