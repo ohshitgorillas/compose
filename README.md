@@ -35,7 +35,7 @@ python -m pip install -e .
 Build the dict and put it live:
 
 ```sh
-python -m compose_build.install mappings.yaml accents.yaml pinyin.yaml ipa.yaml
+python -m compose_build.install mappings.yaml accents.yaml pinyin.yaml ipa.yaml cyrillic.yaml
 ```
 
 This builds `build/DefaultKeyBinding.dict`, saves your current live dict to `~/Library/KeyBindings/backups/` if you have one, and then replaces it. Quit and reopen each app to see the change.
@@ -49,7 +49,7 @@ python -m compose_build.restore
 To build without touching the live dict:
 
 ```sh
-python -m compose_build mappings.yaml accents.yaml pinyin.yaml ipa.yaml
+python -m compose_build mappings.yaml accents.yaml pinyin.yaml ipa.yaml cyrillic.yaml
 ```
 
 The output goes to `build/DefaultKeyBinding.dict`, or to the path you give with `-o`. The build refuses to write inside `~/Library/KeyBindings`; only the install does that.
@@ -69,6 +69,7 @@ In short:
 | Accents | The mark, then the letter | `'e` é, `` `e `` è, `^o` ô, `"u` ü, `~n` ñ, `,c` ç, `vs` š, `,a` ą, `.z` ż, `=o` ő, `ou` ů |
 | Pinyin tones | `_` `'` `v` `` ` `` then the vowel, with `v` for ü | `_a` ā, `'a` á, `va` ǎ, `` `a `` à, `vv` ǚ |
 | Greek | `;` then a letter | `;a` α, `;D` Δ, `;p` π |
+| Cyrillic | `]` then a letter, `y` and a vowel, or `=` and a letter | `]d` д, `]ya` я, `]yy` ы, `]=z` ж, `]=i` і |
 | IPA | `[` then the keystrokes of [SIL's IPA keyboard](https://help.keyman.com/keyboard/sil_ipa) | `[e=` ə, `[s=` ʃ, `[n>` ŋ |
 | Punctuation | | `-n` –, `-m` —, `<<` «, `..` …, `??` ¿, `<"` “, `>'` ’, `**` • |
 | Math | | `^2` ², `_<` ≤, `/=` ≠, `sqrt` √, `int` ∫, `min` −, `=>` ⇒, `all` ∀ |
@@ -101,6 +102,7 @@ The files are layers. The first file on the command line is yours and wins every
 | `accents.yaml` | Accented letters for European languages | `python -m compose_build.accents` |
 | `pinyin.yaml` | Pinyin tone letters | `python -m compose_build.pinyin` |
 | `ipa.yaml` | The International Phonetic Alphabet | `python -m compose_build.ipa` |
+| `cyrillic.yaml` | Russian and Ukrainian letters | Written by hand |
 
 Don't edit the three generated files by hand. Change the table in the generator under `src/compose_build/` and run its command again. Leave a layer off the command line if you don't want it.
 
@@ -112,7 +114,7 @@ A `DefaultKeyBinding.dict` has no timeout: a sequence fires the moment it matche
 
 - A duplicate or a shadowed sequence in your own file refuses the build, with the file and line of each problem. Nothing is written.
 - A lower-layer sequence that conflicts with a higher layer is dropped, and the build prints which one and why.
-- The same sequence with the same result in two lower layers is kept once and reported as a `merged duplicate`. The four files above print 16 such lines on every build. They are normal, and the build still succeeds.
+- The same sequence with the same result in two lower layers is kept once and reported as a `merged duplicate`. The five files above print 16 such lines on every build. They are normal, and the build still succeeds.
 
 The build also escapes the characters `^ ~ $ @ #` and `\` in a sequence. macOS reads the first five as modifier keys, which would otherwise stop sequences such as `§^2` and `§~n` from firing.
 
