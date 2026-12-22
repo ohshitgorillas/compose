@@ -1,0 +1,90 @@
+# Written by hand: Russian and Ukrainian letters.
+# A lower layer: build with `python -m compose_build mappings.yaml accents.yaml pinyin.yaml ipa.yaml cyrillic.yaml`.
+# `]` then the letter. `y` starts the iotated vowels, so ы is `yy`; `=` marks a letter with no key of its own.
+# A capital `Y` takes either case after it: `]Ya` and `]YA` are both Я.
+
+# one letter
+"]a": а
+"]b": б
+"]v": в
+"]g": г
+"]d": д
+"]e": е
+"]z": з
+"]i": и
+"]j": й  # short i
+"]k": к
+"]l": л
+"]m": м
+"]n": н
+"]o": о
+"]p": п
+"]r": р
+"]s": с
+"]t": т
+"]u": у
+"]f": ф
+"]h": х
+"]c": ц
+"]w": щ  # shcha
+"]x": ь  # soft sign
+"]q": ъ  # hard sign
+"]A": А
+"]B": Б
+"]V": В
+"]G": Г
+"]D": Д
+"]E": Е
+"]Z": З
+"]I": И
+"]J": Й
+"]K": К
+"]L": Л
+"]M": М
+"]N": Н
+"]O": О
+"]P": П
+"]R": Р
+"]S": С
+"]T": Т
+"]U": У
+"]F": Ф
+"]H": Х
+"]C": Ц
+"]W": Щ
+"]X": Ь
+"]Q": Ъ
+
+# y, then the vowel
+"]ya": я
+"]yu": ю
+"]yo": ё
+"]yy": ы
+"]ye": є  # Ukrainian ye
+"]yi": ї  # Ukrainian yi
+"]Ya": Я
+"]YA": Я
+"]Yu": Ю
+"]YU": Ю
+"]Yo": Ё
+"]YO": Ё
+"]Yy": Ы
+"]YY": Ы
+"]Ye": Є
+"]YE": Є
+"]Yi": Ї
+"]YI": Ї
+
+# =, then the nearest letter
+"]=z": ж
+"]=c": ч
+"]=s": ш
+"]=e": э
+"]=i": і  # Ukrainian i
+"]=g": ґ  # Ukrainian g
+"]=Z": Ж
+"]=C": Ч
+"]=S": Ш
+"]=E": Э
+"]=I": І
+"]=G": Ґ
